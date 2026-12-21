@@ -1,0 +1,17 @@
+// Typography
+@use "base/fonts";
+
+// Framework
+@use "vendors/bootstrap";
+
+// Application foundation
+@use "base/theme";
+@use "base/global";
+
+// Components
+@use "components/buttons";
+@use "components/forms";
+
+// Layouts will be introduced in Phase 6.
+
+// Page-specific styles will be introduced in Phase 6.

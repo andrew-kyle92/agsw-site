@@ -1,0 +1,36 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<section class="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            {% if page.about_image %}
+                <div class="col-lg-6">
+                    {% image page.about_image fill 1000x900 class="about__image img-fluid" loading="lazy" %}
+                </div>
+            {% endif %}
+
+            <div class="col-lg-6">
+                <h2>{{ page.about_heading }}</h2>
+
+                <div class="about__description">
+                    {{ page.about_description|richtext }}
+                </div>
+
+                {% with benefits=page.benefits.all %}
+                    {% if benefits %}
+                        <ul class="about__benefits">
+                            {% for benefit in benefits %}
+                                <li class="about__benefit">
+                                    <h3>{{ benefit.heading }}</h3>
+                                    <p>{{ benefit.description }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+
+</section>

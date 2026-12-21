@@ -1,0 +1,310 @@
+@use "sass:map";
+@use "sass:color";
+
+// Asset Guard Southwest brand palette
+//
+// These are source colors only. Component styles should continue using the
+// semantic CSS custom properties in the theme mixins below rather than calling
+// brand() directly. That keeps light and dark mode interchangeable.
+$asset-guard-palette: (
+        "deep-navy": #18354a,
+        "navy-950": #020f19,
+        "navy-900": #031a29,
+        "navy-850": #061f31,
+        "navy-800": #08283b,
+        "navy-775": #0a2a3e,
+        "navy-750": #0a2e43,
+        "navy-725": #0d3046,
+        "navy-700": #0e394f,
+        "navy-675": #10374d,
+        "navy-650": #164f68,
+        "navy-teal": #0a3349,
+        "navy-600": #0b2d42,
+        "teal-700": #1d728d,
+        "teal-600": #236d88,
+        "teal-500": #4aa0b9,
+        "teal-400": #72b9ca,
+        "gold-800": #a85f08,
+        "gold-700": #c8780c,
+        "gold-600": #d78716,
+        "gold-550": #d38112,
+        "gold-500": #f3ae35,
+        "gold-sand": #dab866,
+        "gold-400": #ffd07a,
+        "orange-800": #653a0a,
+        "orange-700": #8c4d0a,
+        "orange-600": #bc5b21,
+        "orange-500": #dd6f32,
+        "sand-25": #fffdf8,
+        "sand-50": #fff8ed,
+        "sand-100": #f9f1e3,
+        "sand-150": #f7f3eb,
+        "sand-175": #f6e8d3,
+        "sand-200": #f0e8d9,
+        "sand-300": #e0d2bc,
+        "sand-400": #cbb994,
+        "sand-500": #aa987e,
+        "sand-550": #a89984,
+        "sand-600": #d6c5a7,
+        "sand-700": #fff1d8,
+        "border-light": #d9cbb4,
+        "border-light-strong": #b9a178,
+        "border-dark": #1c4055,
+        "border-dark-strong": #326581,
+        "slate-700": #445860,
+        "slate-600": #5a6970,
+        "slate-500": #6d7b80,
+        "slate-400": #aa9c87,
+        "danger-700": #b42318,
+        "danger-500": #ff8b77,
+        "danger-100": #fce9e4,
+        "danger-900": #55231f,
+        "warm-ivory": #f4ead7,
+);
+
+@function brand($token) {
+  @return map.get($asset-guard-palette, $token);
+}
+
+@function brand-rgb($token) {
+  $value: brand($token);
+
+  @return color.channel($value, "red", $space: rgb),
+  color.channel($value, "green", $space: rgb),
+  color.channel($value, "blue", $space: rgb);
+}
+
+// Theme tokens are semantic on purpose. Components should use these instead
+// of raw brand / gray variables so their appearance can change by theme.
+@mixin light-theme {
+  color-scheme: light;
+
+  // Brand actions
+  --color-primary: #{brand("gold-700")};
+  --color-primary-hover: #{brand("gold-600")};
+  --color-primary-active: #{brand("gold-800")};
+  --color-primary-light: #{brand("gold-500")};
+  --color-on-primary: #{brand("navy-850")};
+  --color-on-primary-active: #{brand("sand-50")};
+  --color-accent: #{brand("orange-600")};
+  --color-secondary: #{brand("navy-600")};
+  --color-secondary-hover: #{brand("navy-700")};
+  --color-secondary-active: #{brand("navy-800")};
+  --color-on-secondary: #{brand("sand-50")};
+  --color-heading: #{brand("deep-navy")};
+
+  // Surfaces: warm ivory and sand keep light mode visibly light while still
+  // carrying the Southwestern warmth of the mark.
+  --surface-page: #{brand("sand-150")};
+  --surface-raised: #{brand("sand-50")};
+  --surface-panel: #{brand("sand-50")};
+  --surface-subtle: #{brand("sand-200")};
+  --surface-input: #{brand("sand-25")};
+  --surface-hover: #{brand("sand-300")};
+  --surface-hover-alt: #{brand("sand-175")};
+  --surface-active: #{brand("gold-sand")};
+  --surface-strong: #{brand("navy-600")};
+
+  // Content
+  --text-primary: #{brand("navy-600")};
+  --text-secondary: #{brand("slate-700")};
+  --text-muted: #{brand("slate-500")};
+  --text-on-strong: #{brand("sand-50")};
+  --color-link: #{brand("orange-700")};
+  --color-link-hover: #{brand("orange-800")};
+  --icon-color: #{brand("teal-700")};
+  --placeholder-color: #{brand("slate-500")};
+
+  // Borders, feedback, and effects
+  --border-color: #{brand("border-light")};
+  --border-color-strong: #{brand("border-light-strong")};
+  --danger-color: #{brand("danger-700")};
+  --danger-surface: #{brand("danger-100")};
+  --shadow-color: 11 45 66;
+  --focus-ring-rgb: 200, 120, 12;
+  --focus-ring-color: rgb(200 120 12 / 24%);
+
+  // Geometry and type
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --logo-font: "Raleway", sans-serif;
+
+  // Bootstrap's CSS-variable API
+  --bs-body-bg: var(--surface-page);
+  --bs-body-color: var(--text-primary);
+  --bs-emphasis-color: var(--text-primary);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-secondary-bg: var(--surface-subtle);
+  --bs-tertiary-color: var(--text-muted);
+  --bs-tertiary-bg: var(--surface-subtle);
+  --bs-border-color: var(--border-color);
+  --bs-border-color-translucent: rgb(11 45 66 / 12%);
+  --bs-card-bg: var(--surface-raised);
+  --bs-card-color: var(--text-primary);
+  --bs-link-color: var(--color-link);
+  --bs-link-color-rgb: 192, 76, 19; // orange-700: #8c4d0a
+  --bs-link-hover-color: var(--color-link-hover);
+  --bs-link-hover-color-rgb: 140, 77, 10; // orange-800: #653a0a
+  --bs-focus-ring-color: var(--focus-ring-color);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 200, 120, 12;
+  --bs-secondary: var(--color-secondary);
+  --bs-secondary-rgb: 11, 45, 66;
+  --bs-list-group-bg: var(--surface-raised);
+  --bs-list-group-color: var(--text-primary);
+  --bs-list-group-border-color: var(--border-color);
+  --bs-navbar-brand-color: var(--color-heading);
+  --bs-navbar-brand-hover-color: var(--color-link);
+
+  --bs-body-color-rgb: #{brand-rgb("navy-600")};
+  --bs-body-bg-rgb: #{brand-rgb("sand-150")};
+  --bs-emphasis-color-rgb: #{brand-rgb("navy-600")};
+
+  --bs-secondary-color-rgb: #{brand-rgb("slate-700")};
+  --bs-secondary-bg-rgb: #{brand-rgb("sand-200")};
+
+  --bs-tertiary-color-rgb: #{brand-rgb("slate-500")};
+  --bs-tertiary-bg-rgb: #{brand-rgb("sand-200")};
+
+  --bs-link-color-rgb: #{brand-rgb("orange-700")};
+  --bs-link-hover-color-rgb: #{brand-rgb("orange-800")};
+
+  --bs-primary-rgb: #{brand-rgb("gold-700")};
+  --bs-secondary-rgb: #{brand-rgb("navy-600")};
+
+  --focus-ring-rgb: #{brand-rgb("gold-700")};
+
+  // Legacy aliases. Keep these while templates and older CSS are migrated.
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-hover);
+  --primary-darker: var(--color-primary-active);
+  --primary-light: var(--color-primary-light);
+  --accent: var(--color-accent);
+  --c-error: var(--danger-color);
+  --gray-dark: var(--text-primary);
+  --gray-darker: var(--surface-strong);
+  --gray-light: var(--surface-page);
+  --white: var(--surface-raised);
+  --link-active: var(--color-link);
+  --hover-bg: var(--surface-hover);
+  --hover-bg-alt: var(--surface-hover-alt);
+  --hover-bg-subtle: var(--surface-active);
+  --error-bg: var(--danger-surface);
+  --spinner-border: var(--color-primary);
+  --border-radius: var(--radius-lg);
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+
+  // Brand actions: the logo's golden sunset becomes the primary interactive
+  // color, while teal stays reserved for supporting visual affordances.
+  --color-primary: #{brand("gold-500")};
+  --color-primary-hover: #{brand("gold-400")};
+  --color-primary-active: #{brand("gold-550")};
+  --color-primary-light: #{brand("gold-400")};
+  --color-on-primary: #{brand("navy-850")};
+  --color-on-primary-active: #{brand("navy-850")};
+  --color-accent: #{brand("orange-500")};
+  --color-secondary: #{brand("navy-750")};
+  --color-secondary-hover: #{brand("navy-700")};
+  --color-secondary-active: #{brand("navy-800")};
+  --color-on-secondary: #{brand("sand-50")};
+  --color-heading: #{brand("warm-ivory")};
+
+  // Surfaces: navy replaces neutral charcoal so dark mode reads as a direct
+  // companion to the Asset Guard Southwest logo rather than a generic theme.
+  --surface-page: #{brand("navy-900")};
+  --surface-raised: #{brand("navy-800")};
+  --surface-panel: #{brand("navy-775")};
+  --surface-subtle: #{brand("navy-725")};
+  --surface-input: #{brand("navy-850")};
+  --surface-hover: #{brand("navy-675")};
+  --surface-hover-alt: #{brand("navy-teal")};
+  --surface-active: #{brand("navy-650")};
+  --surface-strong: #{brand("navy-950")};
+
+  // Content
+  --text-primary: #{brand("sand-700")};
+  --text-secondary: #{brand("sand-600")};
+  --text-muted: #{brand("slate-400")};
+  --text-on-strong: #{brand("sand-50")};
+  --color-link: #{brand("gold-500")};
+  --color-link-hover: #{brand("gold-400")};
+  --icon-color: #{brand("teal-500")};
+  --placeholder-color: #{brand("sand-550")};
+
+  // Borders, feedback, and effects
+  --border-color: #{brand("border-dark")};
+  --border-color-strong: #{brand("border-dark-strong")};
+  --danger-color: #{brand("danger-500")};
+  --danger-surface: #{brand("danger-900")};
+  --shadow-color: 1 11 18;
+  --focus-ring-rgb: 243, 174, 53;
+  --focus-ring-color: rgb(243 174 53 / 32%);
+
+  // Bootstrap's CSS-variable API
+  --bs-body-bg: var(--surface-page);
+  --bs-body-color: var(--text-primary);
+  --bs-emphasis-color: var(--text-primary);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-secondary-bg: var(--surface-subtle);
+  --bs-tertiary-color: var(--text-muted);
+  --bs-tertiary-bg: var(--surface-subtle);
+  --bs-border-color: var(--border-color);
+  --bs-border-color-translucent: rgb(255 241 216 / 9%);
+  --bs-card-bg: var(--surface-raised);
+  --bs-card-color: var(--text-primary);
+  --bs-link-color: var(--color-link);
+  --bs-link-color-rgb: 243, 174, 53; // gold-500" #f3ae35
+  --bs-link-hover-color: var(--color-link-hover);
+  --bs-link-hover-color-rgb: 255, 208, 122; // gold-400: #ffd07a
+  --bs-focus-ring-color: var(--focus-ring-color);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 243, 174, 53;
+  --bs-secondary: var(--color-secondary);
+  --bs-secondary-rgb: 10, 46, 67;
+  --bs-list-group-bg: var(--surface-raised);
+  --bs-list-group-color: var(--text-primary);
+  --bs-list-group-border-color: var(--border-color);
+  --bs-navbar-brand-color: var(--color-heading);
+  --bs-navbar-brand-hover-color: var(--color-link);
+
+  --bs-body-color-rgb: #{brand-rgb("sand-700")};
+  --bs-body-bg-rgb: #{brand-rgb("navy-900")};
+  --bs-emphasis-color-rgb: #{brand-rgb("sand-700")};
+
+  --bs-secondary-color-rgb: #{brand-rgb("sand-600")};
+  --bs-secondary-bg-rgb: #{brand-rgb("navy-725")};
+
+  --bs-tertiary-color-rgb: #{brand-rgb("slate-400")};
+  --bs-tertiary-bg-rgb: #{brand-rgb("navy-725")};
+
+  --bs-link-color-rgb: #{brand-rgb("gold-500")};
+  --bs-link-hover-color-rgb: #{brand-rgb("gold-400")};
+
+  --bs-primary-rgb: #{brand-rgb("gold-500")};
+  --bs-secondary-rgb: #{brand-rgb("navy-750")};
+
+  --focus-ring-rgb: #{brand-rgb("gold-500")};
+
+  // Legacy aliases. Keep these while templates and older CSS are migrated.
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-hover);
+  --primary-darker: var(--color-primary-active);
+  --primary-light: var(--color-primary-light);
+  --accent: var(--color-accent);
+  --c-error: var(--danger-color);
+  --gray-dark: var(--surface-raised);
+  --gray-darker: var(--surface-page);
+  --gray-light: var(--text-primary);
+  --white: var(--text-on-strong);
+  --link-active: var(--color-link);
+  --hover-bg: var(--surface-hover);
+  --hover-bg-alt: var(--surface-hover-alt);
+  --hover-bg-subtle: var(--surface-active);
+  --error-bg: var(--danger-surface);
+  --spinner-border: var(--color-primary);
+  --border-radius: var(--radius-lg);
+}

@@ -1,0 +1,38 @@
+{% load wagtailcore_tags %}
+
+<section id="coverage" class="coverage">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>{{ page.coverage_heading }}</h2>
+
+            {% if page.coverage_description %}
+                <p>{{ page.coverage_description }}</p>
+            {% endif %}
+
+        </div>
+
+        {% if featured_products %}
+            <div class="row g-4">
+
+                {% for product in featured_products %}
+                    <div class="col-md-6 col-xl-3">
+                        {% include "components/insurance_card.html" with product=product %}
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+        {% if insurance_index %}
+            <div class="coverage__actions text-center">
+                <a href="{% pageurl insurance_index %}"
+                   class="btn btn-outline-secondary">
+                    View all insurance products
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>

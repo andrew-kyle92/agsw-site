@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+
+    <section class="insurance-hero page-hero">
+        <div class="container">
+
+            <a href="{% pageurl insurance_index %}"
+               class="insurance-hero__back">
+                All insurance products
+            </a>
+
+            <div class="row align-items-center g-5">
+
+                <div class="{% if page.image %}col-lg-6{% else %}col-12{% endif %}">
+
+                    <h1>{{ page.title }}</h1>
+
+                    <p>{{ page.summary }}</p>
+
+                    {% if quote_page and quote_page.live %}
+                        <a href="{% pageurl quote_page %}"
+                           class="btn btn-primary">
+                            Start a quote
+                        </a>
+                    {% endif %}
+
+                </div>
+
+                {% if page.image %}
+                    <div class="col-lg-6">
+                        {% image page.image fill-1200x900 class="img-fluid insurance-hero__image" %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </section>
+
+    {% if page.body %}
+        <section class="insurance-content">
+            <div class="container">
+                <div class="rich-text">
+                    {{ page.body|richtext }}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    {% with items=page.coverage_items.all %}
+        {% if items %}
+            <section class="insurance-details">
+                <div class="container">
+
+                    <h2>{{ page.coverage_heading }}</h2>
+
+                    <div class="row g-4">
+
+                        {% for item in items %}
+                            <div class="col-md-6">
+                                <article class="coverage-item">
+
+                                    <h3>{{ item.heading }}</h3>
+
+                                    {% if item.description %}
+                                        <p>{{ item.description }}</p>
+                                    {% endif %}
+
+                                </article>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </section>
+        {% endif %}
+    {% endwith %}
+
+{% endblock %}

@@ -1,0 +1,10 @@
+@use "../abstracts/theme" as theme;
+
+:root,
+[data-bs-theme="light"] {
+  @include theme.light-theme;
+}
+
+[data-bs-theme="dark"] {
+  @include theme.dark-theme;
+}

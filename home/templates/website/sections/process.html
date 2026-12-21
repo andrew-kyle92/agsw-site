@@ -1,0 +1,32 @@
+{% with steps=page.process_steps.all %}
+    {% if steps %}
+        <section class="process">
+            <div class="container">
+
+                <div class="section-heading text-center">
+                    <h2>{{ page.process_heading }}</h2>
+                    <p>{{ page.process_description }}</p>
+                </div>
+
+                <ol class="process__steps row g-4 list-unstyled">
+
+                    {% for step in steps %}
+                        <li class="col-md-4 process__step">
+
+                            <span class="process__number">
+                                {{ forloop.counter }}
+                            </span>
+
+                            <h3>{{ step.heading }}</h3>
+
+                            <p>{{ step.description }}</p>
+
+                        </li>
+                    {% endfor %}
+
+                </ol>
+
+            </div>
+        </section>
+    {% endif %}
+{% endwith %}

@@ -1,0 +1,50 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="hero__content">
+
+                    {% if page.hero_eyebrow %}
+                        <p class="hero__eyebrow">{{ page.hero_eyebrow }}</p>
+                    {% endif %}
+
+                    <h1 class="hero__heading">
+                        {{ page.hero_heading }}
+
+                        {% if page.hero_emphasis %}
+                            <em>{{ page.hero_emphasis }}</em>
+                        {% endif %}
+                    </h1>
+
+                    {% if page.hero_description %}
+                        <p class="hero__description">{{ page.hero_description }}</p>
+                    {% endif %}
+
+                    <div class="hero__actions">
+
+                        {% if page.quote_page and page.quote_page.live %}
+                            <a href="{% pageurl page.quote_page %}" class="btn btn-primary">
+                                {{ page.hero_cta_label }}
+                            </a>
+                        {% endif %}
+
+                        <a href="#coverage" class="btn btn-outline-secondary">
+                            Explore coverage
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {% if page.hero_image %}
+                <div class="col-lg-6">
+                    <div class="hero__media">
+                        {% image page.hero_image fill 1200x1000 class="hero__image img-fluid" %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

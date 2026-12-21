@@ -1,0 +1,40 @@
+.form-control,
+.form-select {
+  color: var(--text-primary);
+  background-color: var(--surface-input);
+  border-color: var(--border-color);
+
+  border-radius: var(--radius-md);
+
+  &:focus {
+    color: var(--text-primary);
+    background-color: var(--surface-input);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.25rem var(--focus-ring-color);
+  }
+}
+
+.form-control {
+  &::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+  }
+}
+
+.form-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.form-text {
+  color: var(--text-muted);
+}
+
+.invalid-feedback {
+  color: var(--danger-color);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--danger-color);
+}

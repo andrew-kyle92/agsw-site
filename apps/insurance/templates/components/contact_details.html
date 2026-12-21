@@ -1,0 +1,39 @@
+{% with business=settings.core.BusinessSettings %}
+
+    <address class="contact-details">
+
+        {% if business.address %}
+            <div class="contact-details__address">
+                {{ business.address|linebreaksbr }}
+            </div>
+        {% endif %}
+
+        {% if business.phone %}
+            <div class="contact-details__phone">
+                <a href="tel:{{ business.phone|cut:' ' }}">
+                    {{ business.phone }}
+                </a>
+            </div>
+        {% endif %}
+
+        {% if business.email %}
+            <div class="contact-details__email">
+                <a href="mailto:{{ business.email }}">
+                    {{ business.email }}
+                </a>
+            </div>
+        {% endif %}
+
+    </address>
+
+    {% if business.office_hours %}
+        <div class="contact-details__hours">
+            <p>
+                <strong>Office hours</strong>
+            </p>
+
+            <p>{{ business.office_hours|linebreaksbr }}</p>
+        </div>
+    {% endif %}
+
+{% endwith %}

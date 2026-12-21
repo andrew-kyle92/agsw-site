@@ -1,0 +1,66 @@
+{% load wagtailcore_tags %}
+
+{% wagtail_site as current_site %}
+
+<header class="site-header">
+    <div class="container">
+
+        <div class="site-header__inner">
+
+            {% include "components/brand.html" %}
+
+            {% if current_site %}
+                {% with root_page=current_site.root_page %}
+
+                    <nav class="site-nav"
+                         aria-label="Main navigation">
+
+                        <ul class="site-nav__list">
+
+                            {% for item in root_page.get_children.live.public.in_menu %}
+
+                                <li class="site-nav__item">
+
+                                    <a href="{% pageurl item %}"
+                                       class="site-nav__link{% if page.pk == item.pk %} active{% endif %}"
+                                            {% if page.pk == item.pk %}
+                                       aria-current="page"
+                                            {% endif %}>
+
+                                        {{ item.title }}
+
+                                    </a>
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </nav>
+
+                {% endwith %}
+            {% endif %}
+
+        </div>
+
+        <div class="theme-selector">
+
+            <label for="site-theme" class="visually-hidden">
+                Color theme
+            </label>
+
+            <select id="site-theme"
+                    class="form-select form-select-sm"
+                    data-theme-selector>
+
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+
+            </select>
+
+        </div>
+
+    </div>
+</header>

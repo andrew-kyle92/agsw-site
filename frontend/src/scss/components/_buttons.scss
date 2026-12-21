@@ -1,0 +1,52 @@
+.btn {
+  --bs-btn-border-radius: var(--radius-md);
+  --bs-btn-font-weight: 600;
+  --bs-btn-focus-shadow-rgb: var(--focus-ring-rgb);
+
+  min-height: 2.75rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+
+  --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+
+  --bs-btn-active-color: var(--color-on-primary-active);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
+
+  --bs-btn-disabled-color: var(--color-on-primary);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--color-on-secondary);
+  --bs-btn-bg: var(--color-secondary);
+  --bs-btn-border-color: var(--color-secondary);
+
+  --bs-btn-hover-color: var(--color-on-secondary);
+  --bs-btn-hover-bg: var(--color-secondary-hover);
+  --bs-btn-hover-border-color: var(--color-secondary-hover);
+
+  --bs-btn-active-color: var(--color-on-secondary);
+  --bs-btn-active-bg: var(--color-secondary-active);
+  --bs-btn-active-border-color: var(--color-secondary-active);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-border-color: var(--border-color-strong);
+
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: var(--surface-hover);
+  --bs-btn-hover-border-color: var(--border-color-strong);
+
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: var(--surface-active);
+  --bs-btn-active-border-color: var(--border-color-strong);
+}

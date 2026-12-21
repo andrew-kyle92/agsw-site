@@ -1,0 +1,43 @@
+{% load wagtailcore_tags %}
+
+{% if faqs %}
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-4">
+
+                    <h2>{{ page.faq_heading }}</h2>
+
+                    {% if page.faq_description %}
+                        <p>{{ page.faq_description }}</p>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-lg-8">
+
+                    <div class="faq__list">
+
+                        {% for faq in faqs %}
+                            <details class="faq__item">
+
+                                <summary class="faq__question">
+                                    {{ faq.question }}
+                                </summary>
+
+                                <div class="faq__answer">
+                                    {{ faq.answer|richtext }}
+                                </div>
+
+                            </details>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+{% endif %}

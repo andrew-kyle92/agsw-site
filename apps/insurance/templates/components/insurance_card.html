@@ -1,0 +1,25 @@
+{% load wagtailcore_tags %}
+
+<article class="insurance-card h-100">
+
+    <span class="insurance-card__icon insurance-card__icon--{{ product.icon }}"
+          aria-hidden="true">
+    </span>
+
+    <h3 class="insurance-card__heading">
+        {{ product.title }}
+    </h3>
+
+    <p class="insurance-card__description">
+        {{ product.summary }}
+    </p>
+
+    <a href="{% pageurl product %}"
+       class="insurance-card__link">
+        Explore coverage
+        <span class="visually-hidden">
+            for {{ product.title }}
+        </span>
+    </a>
+
+</article>

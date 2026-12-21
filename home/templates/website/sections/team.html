@@ -1,0 +1,32 @@
+{% load wagtailimages_tags %}
+
+{% with members=page.team_members.all %}
+    {% if members %}
+        <section class="team">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>{{ page.team_heading }}</h2>
+
+                    {% if page.team_description %}
+                        <p>{{ page.team_description }}</p>
+                    {% endif %}
+
+                </div>
+
+                <div class="row g-4">
+
+                    {% for member in members %}
+                        <div class="col-md-6 col-lg-4">
+
+                            {% include "components/team_card.html" with member=member %}
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endwith %}

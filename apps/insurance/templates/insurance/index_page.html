@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <section class="page-hero">
+        <div class="container">
+
+            <h1>{{ page.title }}</h1>
+
+            {% if page.introduction %}
+                <p>{{ page.introduction }}</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <section class="insurance-listing">
+        <div class="container">
+
+            <div class="row g-4">
+
+                {% for product in products %}
+                    <div class="col-md-6 col-xl-3">
+                        {% include "components/insurance_card.html" with product=product %}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+{% endblock %}

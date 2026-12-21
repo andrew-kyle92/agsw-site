@@ -1,0 +1,49 @@
+{% with business=settings.core.BusinessSettings %}
+    <footer class="site-footer">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                {% include "components/brand.html" %}
+
+                {% if business.footer_description %}
+                    <p class="site-footer__description">
+                        {{ business.footer_description }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+
+                <h2 class="h5">Contact us</h2>
+
+                {% include "components/contact_details.html" %}
+
+            </div>
+
+            <address>
+                {% if business.address %}
+                    {{ business.address|linebreaksbr }}
+                {% endif %}
+
+                {% if business.phone %}
+                    {{ business.phone }}
+                {% endif %}
+
+                {% if business.email %}
+                    {{ business.email }}
+                {% endif %}
+            </address>
+
+            {% if business.office_hours %}
+                {{ business.office_hours|linebreaksbr }}
+            {% endif %}
+        </div>
+
+        <div class="site-footer__bottom">
+            <small>
+                &copy; {% now "Y" %}
+                {{ business.business_name }}
+                All rights reserved.
+            </small>
+        </div>
+    </footer>
+{% endwith %}

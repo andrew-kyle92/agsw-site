@@ -1,0 +1,41 @@
+@use "../abstracts/theme" as theme;
+
+// Bootstrap functions must load before variable overrides.
+@import "bootstrap/scss/functions";
+
+// Compile-time defaults
+$primary: theme.brand("gold-700");
+$secondary: theme.brand("navy-600");
+$danger: theme.brand("danger-700");
+
+$body-bg: theme.brand("sand-150");
+$body-color: theme.brand("navy-600");
+$body-bg-dark: theme.brand("navy-900");
+$body-color-dark: theme.brand("sand-700");
+
+$font-family-sans-serif: "Raleway", system-ui, sans-serif;
+$font-size-base: 1rem;
+
+$enable-dark-mode: true;
+
+// Required Bootstrap configuration
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Core layout and components
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+
+// Helpers and generated utilities
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

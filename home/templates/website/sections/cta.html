@@ -1,0 +1,16 @@
+{% load wagtailcore_tags %}
+
+{% if page.quote_page and page.quote_page.live %}
+    <section class="quote-cta">
+
+        <h2>{{ page.cta_heading }}</h2>
+
+        {% if page.cta_description %}
+            <p>{{ page.cta_description }}</p>
+        {% endif %}
+
+        <a href="{% pageurl page.quote_page %}" class="btn btn-primary">
+            {{ page.cta_label }}
+        </a>
+    </section>
+{% endif %}

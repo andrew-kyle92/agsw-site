@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% load wagtailcore_tags %}
+
+{% block content %}
+
+    <section class="page-hero contact-hero">
+        <div class="container">
+
+            <h1>{{ page.title }}</h1>
+
+            {% if page.introduction %}
+                <p>{{ page.introduction }}</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-6">
+
+                    <h2>{{ page.contact_heading }}</h2>
+
+                    {% include "components/contact_details.html" %}
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    {% if page.body %}
+                        <div class="rich-text">
+                            {{ page.body|richtext }}
+                        </div>
+                    {% endif %}
+
+                    {# Inquiry form will be integrated in Phase 7. #}
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

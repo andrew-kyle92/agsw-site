@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}template-homepage{% endblock %}
+
+{% block extra_css %}
+
+{% comment %}
+Delete the line below if you're just getting started and want to remove the welcome screen!
+{% endcomment %}
+<link rel="stylesheet" href="{% static 'css/welcome_page.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+    {% include "website/sections/hero.html" %}
+
+    {% include "website/sections/coverage.html" %}
+
+    {% include "website/sections/about.html" %}
+
+    {% include "website/sections/process.html" %}
+
+    {% include "website/sections/cta.html" %}
+
+{% endblock content %}
