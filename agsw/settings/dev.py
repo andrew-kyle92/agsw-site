@@ -20,6 +20,8 @@ MAILERS = {
 
 DEFAULT_FROM_EMAIL = "website@example.com"
 
+INQUIRY_ADMIN_ORIGIN = "http://127.0.0.1:8000"
+
 try:
     from .local import *
 except ImportError:

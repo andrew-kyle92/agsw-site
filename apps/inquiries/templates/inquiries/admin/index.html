@@ -1,0 +1,139 @@
+{% extends "inquiries/admin/base.html" %}
+
+{% block titletag %}Inquiries{% endblock %}
+
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title="Inquiries" icon="form" %}
+
+    <div class="nice-padding inquiry-admin">
+
+        <div class="inquiry-admin__metrics">
+            <a class="inquiry-admin__metric"
+               href="{% url 'inquiries_admin:index' %}?status=new">
+                <span>New inquiries</span>
+                <strong>{{ counts.new }}</strong>
+            </a>
+
+            <a class="inquiry-admin__metric"
+               href="{% url 'inquiries_admin:index' %}?status=in_progress">
+                <span>In progress</span>
+                <strong>{{ counts.in_progress }}</strong>
+            </a>
+
+            <a class="inquiry-admin__metric"
+               href="{% url 'inquiries_admin:index' %}?status=closed">
+                <span>Closed</span>
+                <strong>{{ counts.closed }}</strong>
+            </a>
+
+            <a class="inquiry-admin__metric"
+               href="{% url 'inquiries_admin:index' %}?notification_status=failed">
+                <span>Failed notifications</span>
+                <strong>{{ counts.failed_notifications }}</strong>
+            </a>
+        </div>
+
+        <form method="get"
+              action="{% url 'inquiries_admin:index' %}"
+              class="inquiry-admin__filters">
+
+            {{ filter_form.as_div }}
+
+            <div class="inquiry-admin__actions">
+                <button type="submit" class="button">
+                    Filter
+                </button>
+
+                <a href="{% url 'inquiries_admin:index' %}"
+                   class="button button-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+
+        <p>
+            {{ page_obj.paginator.count }}
+            result{{ page_obj.paginator.count|pluralize }}
+        </p>
+
+        <div class="inquiry-admin__table-wrapper">
+            <table class="listing">
+                <thead>
+                <tr>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Coverage</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Notification</th>
+                    <th scope="col">Received</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                {% for inquiry in page_obj %}
+                    <tr>
+                        <td class="title">
+                            <a href="{% url 'inquiries_admin:detail' inquiry.reference %}">
+                                {{ inquiry.full_name }}
+                            </a>
+                        </td>
+
+                        <td>{{ inquiry.get_kind_display }}</td>
+
+                        <td>
+                            {{ inquiry.insurance_product_title|default:"—" }}
+                        </td>
+
+                        <td>
+                                <span class="status-tag">
+                                    {{ inquiry.get_status_display }}
+                                </span>
+                        </td>
+
+                        <td>
+                                <span class="status-tag">
+                                    {{ inquiry.get_notification_status_display }}
+                                </span>
+                        </td>
+
+                        <td>
+                            {{ inquiry.created_at|date:"M j, Y g:i A" }}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            No inquiries match your search.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="inquiry-admin__pagination"
+                 aria-label="Inquiry pagination">
+
+                {% if page_obj.has_previous %}
+                    <a class="button button-secondary"
+                       href="{% querystring page=page_obj.previous_page_number %}">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a class="button button-secondary"
+                       href="{% querystring page=page_obj.next_page_number %}">
+                        Next
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+{% endblock %}

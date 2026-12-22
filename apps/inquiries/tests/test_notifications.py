@@ -155,3 +155,29 @@ class InquiryNotificationTests(TestCase):
         self.assertEqual(len(callbacks), 0)
         self.assertEqual(len(mail.outbox), 0)
         self.assertFalse(Inquiry.objects.exists())
+
+    @override_settings(
+        INQUIRY_ADMIN_ORIGIN="https://example.com",
+    )
+    def test_notification_contains_admin_detail_link(self):
+        from django.urls import reverse
+
+        with self.captureOnCommitCallbacks(
+                execute=True,
+        ):
+            inquiry = self.submit_inquiry()
+
+        expected_url = (
+            "https://example.com"
+            + reverse(
+            "inquiries_admin:detail",
+            kwargs={
+                "reference": inquiry.reference,
+            },
+        )
+        )
+
+        self.assertIn(
+            expected_url,
+            mail.outbox[0].body,
+        )

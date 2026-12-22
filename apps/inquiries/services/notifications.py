@@ -3,6 +3,7 @@ import logging
 from django.conf import settings
 from django.core.mail import EmailMessage
 from django.utils import timezone
+from django.urls import reverse
 
 from apps.inquiries.models import (
     Inquiry,
@@ -44,6 +45,21 @@ def send_inquiry_notification(*, inquiry_id, recipient):
         "Please sign in to the administration interface "
         "to review the submission"
     )
+
+    admin_origin = settings.INQUIRY_ADMIN_ORIGIN.rstrip("/")
+
+    if admin_origin:
+        detail_path = reverse(
+            "inquiries_admin:detail",
+            kwargs={
+                "reference": inquiry.reference,
+            },
+        )
+
+        body += (
+            f"\n\nReview inquiry:\n"
+            f"{admin_origin}{detail_path}"
+        )
 
     try:
         email = EmailMessage(

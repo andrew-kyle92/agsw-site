@@ -1,0 +1,124 @@
+{% extends "inquiries/admin/base.html" %}
+
+{% block titletag %}Inquiry details{% endblock %}
+
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title="Inquiry details" icon="form" %}
+
+    <div class="nice-padding inquiry-admin">
+        <p>
+            <a href="{% url 'inquiries_admin:index' %}">
+                &larr; All inquiries
+            </a>
+        </p>
+
+        <div class="inquiry-admin__detail-grid">
+            <section class="inquiry-admin__panel">
+                <h2>Customer information</h2>
+
+                <dl class="inquiry-admin__details">
+                    <div>
+                        <dt>Full name</dt>
+                        <dd>{{ inquiry.full_name }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Email address</dt>
+                        <dd>{{ inquiry.email }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Phone number</dt>
+                        <dd>{{ inquiry.phone|default:"Not provided" }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Inquiry type</dt>
+                        <dd>{{ inquiry.get_kind_display }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Insurance coverage</dt>
+                        <dd>
+                            {{ inquiry.insurance_product_title|default:"Not specified" }}
+                        </dd>
+                    </div>
+                </dl>
+
+                <h3>Original message</h3>
+
+                <div class="inquiry-admin__message">
+                    {{ inquiry.message|default:"No message provided." }}
+                </div>
+            </section>
+
+            <div class="inquiry-admin__sidebar">
+                <section class="inquiry-admin__panel">
+                    <h2>Manage inquiry</h2>
+
+                    <p>
+                        Current status:
+                        <span class="status-tag">
+                            {{ inquiry.get_status_display }}
+                        </span>
+                    </p>
+
+                    {% if can_change %}
+                        <form method="post">
+                            {% csrf_token %}
+
+                            {{ form.as_div }}
+
+                            <button type="submit"
+                                    class="button">
+                                Update status
+                            </button>
+                        </form>
+                    {% endif %}
+                </section>
+
+                <section class="inquiry-admin__panel">
+                    <h2>Submission details</h2>
+
+                    <dl class="inquiry-admin__details">
+                        <div>
+                            <dt>Reference</dt>
+                            <dd>{{ inquiry.reference }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Received</dt>
+                            <dd>{{ inquiry.created_at|date:"M j, Y g:i A" }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Last updated</dt>
+                            <dd>{{ inquiry.updated_at|date:"M j, Y g:i A" }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Source page</dt>
+                            <dd>
+                                {{ inquiry.source_page.title|default:"Unavailable" }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Email notification</dt>
+                            <dd>
+                                {{ inquiry.get_notification_status_display }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Notification sent at</dt>
+                            <dd>
+                                {{ inquiry.notification_sent_at|date:"M j, Y g:i A"|default:"—" }}
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}

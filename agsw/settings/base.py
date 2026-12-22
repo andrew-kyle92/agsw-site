@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 from pathlib import Path
 
@@ -205,3 +207,7 @@ WAGTAILDOCS_MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10MB
 
 INQUIRY_RATE_LIMIT = 10
 INQUIRY_RATE_WINDOW_SECONDS = 600
+INQUIRY_ADMIN_ORIGIN = os.environ.get(
+    "INQUIRY_ADMIN_ORIGIN",
+    ""
+)
