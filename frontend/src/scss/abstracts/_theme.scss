@@ -92,6 +92,12 @@ $asset-guard-palette: (
   --color-secondary-active: #{brand("navy-800")};
   --color-on-secondary: #{brand("sand-50")};
   --color-heading: #{brand("deep-navy")};
+  --color-brand-emphasis: #{brand("orange-700")};
+
+  // Keyboard focus and interactive boundaries.
+  --focus-outline-color: #{brand("deep-navy")};
+  --focus-on-strong: #{brand("gold-400")};
+  --border-control: #{brand("slate-600")};
 
   // Surfaces: warm ivory and sand keep light mode visibly light while still
   // carrying the Southwestern warmth of the mark.
@@ -108,12 +114,12 @@ $asset-guard-palette: (
   // Content
   --text-primary: #{brand("navy-600")};
   --text-secondary: #{brand("slate-700")};
-  --text-muted: #{brand("slate-500")};
+  --text-muted: #{brand("slate-600")};
   --text-on-strong: #{brand("sand-50")};
   --color-link: #{brand("orange-700")};
   --color-link-hover: #{brand("orange-800")};
   --icon-color: #{brand("teal-700")};
-  --placeholder-color: #{brand("slate-500")};
+  --placeholder-color: #{brand("slate-600")};
 
   // Borders, feedback, and effects
   --border-color: #{brand("border-light")};
@@ -212,6 +218,11 @@ $asset-guard-palette: (
   --color-secondary-active: #{brand("navy-800")};
   --color-on-secondary: #{brand("sand-50")};
   --color-heading: #{brand("warm-ivory")};
+  --color-brand-emphasis: #{brand("gold-500")};
+
+  --focus-outline-color: #{brand("gold-400")};
+  --focus-on-strong: #{brand("gold-400")};
+  --border-control: #{brand("teal-500")};
 
   // Surfaces: navy replaces neutral charcoal so dark mode reads as a direct
   // companion to the Asset Guard Southwest logo rather than a generic theme.

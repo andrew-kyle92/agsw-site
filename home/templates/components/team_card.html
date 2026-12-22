@@ -3,7 +3,7 @@
 <article class="team-card h-100">
     {% if member.image %}
         <div class="team-card__media">
-            {% image member.image fill-600x700 class="team-card__image img-fluid" loading="lazy" %}
+            {% srcset_image member.image fill-{360x420,600x700,840x980} sizes="(min-width: 1400px) 410px, (min-width: 1200px) 350px, (min-width: 992px) 300px, (min-width: 768px) 336px, (min-width: 576px) 246px, calc(100vw - 1.5rem)" class="team-card__image img-fluid" loading="lazy" decoding="async" %}
         </div>
     {% endif %}
 

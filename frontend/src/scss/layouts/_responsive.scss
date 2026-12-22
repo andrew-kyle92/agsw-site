@@ -1,0 +1,88 @@
+// Allow content to shrink within flex and grid layouts.
+.site-main {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// Wagtail rich-text images can contain intrinsic width attributes.
+.rich-text {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+// Match Bootstrap's lg breakpoint.
+@media (max-width: 991.98px) {
+  .site-header {
+    // An expanded sticky navigation could consume most of
+    // a mobile viewport, particularly when zoomed.
+    position: static;
+
+    .navbar-collapse {
+      padding-block: 1rem;
+    }
+  }
+
+  .site-nav__list {
+    .nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  .hero,
+  .page-hero {
+    h1 {
+      max-width: none;
+    }
+  }
+
+  .page-content__inner {
+    max-width: 100%;
+  }
+}
+
+// Small mobile devices.
+@media (max-width: 575.98px) {
+  .site-layout {
+    --section-space: 3rem;
+    --section-space-sm: 2rem;
+  }
+
+  .site-brand__logo {
+    max-width: min(180px, 55vw);
+    height: auto;
+  }
+
+  .hero__heading,
+  .page-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  .hero__actions,
+  .page-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .coverage-item {
+    gap: 0.875rem;
+
+    &__icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+}

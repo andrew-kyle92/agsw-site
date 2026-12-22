@@ -34,7 +34,7 @@
 
                 {% if page.image %}
                     <div class="col-lg-6">
-                        {% image page.image fill-1200x900 class="page-hero__image insurance-hero__image img-fluid" %}
+                        {% srcset_image page.image fill-{480x360,800x600,1200x900} sizes="(min-width: 1400px) 640px, (min-width: 1200px) 550px, (min-width: 992px) 460px, (min-width: 768px) 696px, (min-width: 576px) 516px, calc(100vw - 1.5rem)" class="page-hero__image insurance-hero__image img-fluid" loading="eager" %}
                     </div>
                 {% endif %}
             </div>

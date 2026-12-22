@@ -10,7 +10,7 @@
 
         {% if business.logo and not text_only %}
 
-            {% image business.logo max-400x120 class="site-brand__logo" %}
+            {% image business.logo max-400x120 class="site-brand__logo" alt=business.business_name %}
 
         {% else %}
 

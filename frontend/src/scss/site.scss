@@ -27,3 +27,7 @@
 @use "pages/insurance";
 @use "pages/about";
 @use "pages/contact";
+
+// Cross-component refinements
+@use "layouts/responsive";
+@use "base/accessibility";

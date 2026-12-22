@@ -6,7 +6,7 @@
 
             {% if page.about_image %}
                 <div class="col-lg-6">
-                    {% image page.about_image fill 1000x900 class="about__image img-fluid" loading="lazy" %}
+                    {% srcset_image page.about_image fill-{500x450,800x720,1200x1080} sizes="(min-width: 1400px) 640px, (min-width: 1200px) 550px, (min-width: 992px) 460px, (min-width: 768px) 696px, (min-width: 576px) 516px, calc(100vw - 1.5rem)" class="about__image img-fluid" loading="lazy" decoding="async" %}
                 </div>
             {% endif %}
 

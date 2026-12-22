@@ -1,0 +1,59 @@
+// Keyboard navigation.
+.site-layout :focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 3px;
+}
+
+// Strong surfaces, such as the footer.
+.site-footer,
+.quote-cta {
+  --focus-outline-color: var(--focus-on-strong);
+}
+
+// Preserve visible links within editorial content.
+.rich-text a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+// Provide comfortable interactive target sizes.
+.site-layout {
+  .btn,
+  .navbar-toggler,
+  [data-theme-selector] {
+    min-height: 44px;
+  }
+
+  .navbar-toggler {
+    min-width: 44px;
+  }
+}
+
+// Keep Bootstrap form controls distinguishable from their surroundings.
+.site-layout {
+  .form-control:not(.is-invalid):not(.is-valid),
+  .form-select:not(.is-invalid):not(.is-valid) {
+    border-color: var(--border-control);
+  }
+
+  .form-control::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+  }
+}
+
+// Respect operating-system motion preferences.
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-layout *,
+  .site-layout *::before,
+  .site-layout *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

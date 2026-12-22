@@ -20,7 +20,6 @@
                     aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
             <div class="collapse navbar-collapse"
@@ -32,21 +31,15 @@
                         <ul class="navbar-nav site-nav__list ms-lg-auto">
 
                             {% for item in home.get_children.live.public.in_menu %}
-
                                 <li class="nav-item">
-
                                     <a href="{% pageurl item %}"
                                        class="nav-link{% if page|in_section:item %} active{% endif %}"
                                             {% if page.pk == item.pk %}
                                        aria-current="page"
                                             {% endif %}>
-
                                         {{ item.title }}
-
                                     </a>
-
                                 </li>
-
                             {% endfor %}
 
                         </ul>
@@ -70,11 +63,7 @@
 
                     {% endwith %}
                 {% endif %}
-
             </div>
-
         </div>
-
     </nav>
-
 </header>

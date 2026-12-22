@@ -112,3 +112,9 @@ html {
     transform: translateY(0);
   }
 }
+
+@media (max-width: 991.98px) {
+  html {
+    scroll-padding-top: 1rem;
+  }
+}
