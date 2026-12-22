@@ -1,9 +1,15 @@
 from unittest.mock import patch
+
 from django.test import Client, TestCase, override_settings
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
+from django.core import mail
+from django.urls import reverse
+from django.utils.html import escape
 
 from wagtail.models import Site
 
-from apps.inquiries.models import Inquiry
+from apps.inquiries.models import Inquiry, InquirySettings
 from apps.insurance.models import (
     InsuranceIndexPage,
     InsuranceProductPage,
@@ -243,7 +249,6 @@ class InquiryPageTests(TestCase):
             Inquiry.objects.exists(),
         )
 
-
     @override_settings(
         INQUIRY_RATE_LIMIT=2,
         INQUIRY_RATE_WINDOW_SECONDS=600,
@@ -282,4 +287,267 @@ class InquiryPageTests(TestCase):
         self.assertEqual(
             Inquiry.objects.count(),
             2,
+        )
+
+    def test_inquiry_submission_requires_csrf_token(self):
+        client = Client(enforce_csrf_checks=True)
+
+        for page in (self.contact_page, self.quote_page):
+            with self.subTest(page=page.slug):
+                response = client.post(
+                    page.url,
+                    {
+                        "full_name": "Test Customer",
+                        "email": "customer@example.com",
+                        "message": "I would like more information.",
+                    },
+                )
+
+                self.assertEqual(response.status_code, 403)
+
+        self.assertFalse(Inquiry.objects.exists())
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        DEFAULT_FROM_EMAIL="website@example.com",
+        INQUIRY_ADMIN_ORIGIN="https://brokerage.example",
+    )
+    def test_complete_quote_inquiry_workflow(self):
+        inquiry_settings = InquirySettings.for_site(self.site)
+        inquiry_settings.notifications_enabled = True
+        inquiry_settings.notification_email = "inquiries@example.com"
+        inquiry_settings.save()
+
+        visitor = Client(enforce_csrf_checks=True)
+
+        # 1. Load the public quote form.
+        response = visitor.get(self.quote_page.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+
+        csrf_token = str(response.context["csrf_token"])
+
+        customer_message = '<script>alert("inquiry-test")</script>'
+
+        payload = {
+            "csrfmiddlewaretoken": csrf_token,
+            "full_name": "Integration Test Customer",
+            "email": "customer@example.com",
+            "phone": "5205550100",
+            "insurance_product": self.product.pk,
+            "message": customer_message,
+            "company_website": "",
+        }
+
+        # 2. Submit the inquiry and execute its notification callback.
+        with self.captureOnCommitCallbacks(execute=True):
+            response = visitor.post(
+                self.quote_page.url,
+                payload,
+                follow=True,
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.redirect_chain)
+        self.assertTrue(response.context["inquiry_submitted"])
+        self.assertEqual(Inquiry.objects.count(), 1)
+
+        # 3. Verify the stored inquiry.
+        inquiry = Inquiry.objects.get()
+
+        self.assertEqual(inquiry.kind, Inquiry.Kind.QUOTE)
+        self.assertEqual(inquiry.status, Inquiry.Status.NEW)
+        self.assertEqual(inquiry.email, payload["email"])
+        self.assertEqual(inquiry.source_page_id, self.quote_page.pk)
+        self.assertEqual(inquiry.insurance_product_id, self.product.pk)
+        self.assertEqual(
+            inquiry.insurance_product_title,
+            self.product.title,
+        )
+
+        # 4. Verify the notification.
+        self.assertEqual(
+            inquiry.notification_status,
+            Inquiry.NotificationStatus.SENT,
+        )
+        self.assertIsNotNone(inquiry.notification_sent_at)
+        self.assertEqual(len(mail.outbox), 1)
+
+        notification = mail.outbox[0]
+
+        detail_url = reverse(
+            "inquiries_admin:detail",
+            kwargs={"reference": inquiry.reference},
+        )
+
+        self.assertEqual(
+            notification.to,
+            ["inquiries@example.com"],
+        )
+        self.assertIn(
+            f"https://brokerage.example{detail_url}",
+            notification.body,
+        )
+
+        # The notification must not expose customer information.
+        for private_value in (
+                payload["full_name"],
+                payload["email"],
+                payload["phone"],
+                payload["message"],
+        ):
+            self.assertNotIn(private_value, notification.body)
+            self.assertNotIn(private_value, notification.subject)
+
+        # 5. Refreshing the page must not submit another inquiry.
+        response = visitor.get(self.quote_page.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.context["inquiry_submitted"])
+        self.assertEqual(Inquiry.objects.count(), 1)
+        self.assertEqual(len(mail.outbox), 1)
+
+        # 6. Anonymous visitors cannot access the staff interface.
+        response = visitor.get(detail_url)
+
+        self.assertEqual(response.status_code, 302)
+
+        # 7. Create a staff user with read-only inquiry permissions.
+        viewer = get_user_model().objects.create_user(
+            username="inquiry-viewer",
+            is_staff=True,
+        )
+
+        viewer.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="wagtailadmin",
+                codename="access_admin",
+            ),
+            Permission.objects.get(
+                content_type__app_label="inquiries",
+                codename="view_inquiry",
+            ),
+        )
+
+        viewer_client = Client()
+        viewer_client.force_login(viewer)
+
+        response = viewer_client.get(detail_url)
+
+        self.assertEqual(response.status_code, 200)
+
+        # Stored customer content must be escaped.
+        self.assertContains(response, escape(customer_message))
+        self.assertNotContains(response, customer_message)
+
+        # A read-only user cannot change the inquiry status.
+        response = viewer_client.post(
+            detail_url,
+            {"status": Inquiry.Status.IN_PROGRESS},
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        inquiry.refresh_from_db()
+        self.assertEqual(inquiry.status, Inquiry.Status.NEW)
+
+        # 8. Give the staff user permission to manage inquiries.
+        viewer.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="inquiries",
+                codename="change_inquiry",
+            ),
+        )
+
+        staff_client = Client(enforce_csrf_checks=True)
+        staff_client.force_login(viewer)
+
+        response = staff_client.get(detail_url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response.headers["Cache-Control"])
+
+        staff_csrf_token = str(response.context["csrf_token"])
+
+        # Even authorized staff must provide a CSRF token.
+        response = staff_client.post(
+            detail_url,
+            {"status": Inquiry.Status.IN_PROGRESS},
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        # 9. Update the inquiry status.
+        response = staff_client.post(
+            detail_url,
+            {
+                "csrfmiddlewaretoken": staff_csrf_token,
+                "status": Inquiry.Status.IN_PROGRESS,
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        inquiry.refresh_from_db()
+
+        # 10. Verify the final state and original information.
+        self.assertEqual(
+            inquiry.status,
+            Inquiry.Status.IN_PROGRESS,
+        )
+        self.assertEqual(inquiry.email, payload["email"])
+        self.assertEqual(inquiry.message, customer_message)
+        self.assertEqual(
+            inquiry.insurance_product_title,
+            self.product.title,
+        )
+        self.assertEqual(
+            inquiry.notification_status,
+            Inquiry.NotificationStatus.SENT,
+        )
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_inquiry_preserves_deleted_insurance_product(self):
+        original_title = self.product.title
+
+        response = self.client.post(
+            self.quote_page.url,
+            {
+                "full_name": "Test Customer",
+                "email": "customer@example.com",
+                "insurance_product": self.product.pk,
+                "message": "I would like a quote.",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        inquiry = Inquiry.objects.get()
+
+        self.assertEqual(
+            inquiry.insurance_product_title,
+            original_title,
+        )
+
+        # Rename the insurance product.
+        self.product.title = "Updated Insurance Product"
+        self.product.save()
+
+        inquiry.refresh_from_db()
+
+        self.assertEqual(
+            inquiry.insurance_product_title,
+            original_title,
+        )
+
+        # Remove the insurance product from the test database.
+        self.product.delete()
+
+        inquiry.refresh_from_db()
+
+        self.assertIsNone(inquiry.insurance_product_id)
+        self.assertEqual(
+            inquiry.insurance_product_title,
+            original_title,
         )
