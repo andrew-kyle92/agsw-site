@@ -37,7 +37,9 @@
               action="{% url 'inquiries_admin:index' %}"
               class="inquiry-admin__filters">
 
-            {{ filter_form.as_div }}
+            <div class="inquiry-filter-fields">
+                {{ filter_form.as_div }}
+            </div>
 
             <div class="inquiry-admin__actions">
                 <button type="submit" class="button">

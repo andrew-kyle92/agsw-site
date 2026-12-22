@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
 ]
 
 MIDDLEWARE = [
@@ -211,3 +212,9 @@ INQUIRY_ADMIN_ORIGIN = os.environ.get(
     "INQUIRY_ADMIN_ORIGIN",
     ""
 )
+
+
+SITE_INDEXING_ENABLED = os.environ.get(
+    "SITE_INDEXING_ENABLED",
+    "false",
+).lower() in {"true", "1", "yes"}

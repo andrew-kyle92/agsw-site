@@ -5,6 +5,7 @@ from wagtail.contrib.settings.models import (
     BaseSiteSetting,
     register_setting,
 )
+from wagtail.images import get_image_model_string
 
 
 @register_setting(icon="site")
@@ -72,3 +73,35 @@ class BusinessSettings(BaseSiteSetting):
 
     class Meta:
         verbose_name = "Business Information"
+
+
+@register_setting
+class SEOSettings(BaseSiteSetting):
+    default_description = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text=(
+            "Fallback description for pages without "
+            "a custom search description."
+        ),
+    )
+
+    social_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text=(
+            "Default image used when sharing website with "
+            "pages on social media. Recommended size: 1200 x 630."
+        ),
+    )
+
+    panels = [
+        FieldPanel("default_description"),
+        FieldPanel("social_image"),
+    ]
+
+    class Meta:
+        verbose_name = "SEO and social sharing"

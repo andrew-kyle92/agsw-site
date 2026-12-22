@@ -128,6 +128,32 @@
     margin-bottom: 1rem;
 }
 
+/* Inquiry filter fields */
+.inquiry-filter-fields {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 14rem), 1fr)
+    );
+    gap: 1rem;
+    align-items: start;
+    width: 100%;
+}
+
+.inquiry-filter-fields > *,
+.inquiry-filter-fields .w-field,
+.inquiry-filter-fields .w-field__input {
+    min-width: 0;
+}
+
+.inquiry-filter-fields input,
+.inquiry-filter-fields select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
 @media (max-width: 900px) {
     .inquiry-admin__detail-grid {
         grid-template-columns: 1fr;
