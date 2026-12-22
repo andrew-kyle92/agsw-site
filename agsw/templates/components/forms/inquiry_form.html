@@ -1,6 +1,14 @@
 <form method="post" action="#inquiry-form" class="inquiry-form">
     {% csrf_token %}
 
+    <div hidden aria-hidden="true">
+        <label for="id_company_website">
+            Leave this field empty
+        </label>
+
+        <input type="text" name="company_website" id="id_company_website" autocomplete="off" tabindex="-1">
+    </div>
+
     <p class="inquiry-form__instructions">
         Fields marked with an asterisk (*) are required.
     </p>

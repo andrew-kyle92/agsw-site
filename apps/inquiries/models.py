@@ -4,8 +4,59 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
 from django.db import models
 
+from wagtail.admin.panels import FieldPanel
+from wagtail.contrib.settings.models import (
+    BaseSiteSetting,
+    register_setting,
+)
+
+
+@register_setting
+class InquirySettings(BaseSiteSetting):
+
+    notifications_enabled = models.BooleanField(
+        default=True,
+        help_text=(
+            "Send and internal email notification "
+            "when a new inquiry is received."
+        ),
+    )
+
+    notification_email = models.EmailField(
+        blank=True,
+        help_text=(
+            "The internal email address that should "
+            "receive inquiry notifications."
+        ),
+    )
+
+    panels = [
+        FieldPanel("notifications_enabled"),
+        FieldPanel("notification_email"),
+    ]
+
+    class Meta:
+        verbose_name = "Inquiry settings"
+
+    def clean(self):
+        super().clean()
+
+        if self.notifications_enabled and not self.notification_email:
+            raise ValidationError({
+                "notification_email": (
+                    "A notification email address is required "
+                    "when notifications are enabled."
+                ),
+            })
+
 
 class Inquiry(models.Model):
+
+    class NotificationStatus(models.TextChoices):
+        NOT_REQUESTED = "not_requested", "Not requested"
+        PENDING = "pending", "Pending"
+        SENT = "sent", "Sent"
+        FAILED = "failed", "Failed"
 
     class Kind(models.TextChoices):
         GENERAL = "general", "General inquiry"
@@ -85,6 +136,19 @@ class Inquiry(models.Model):
         auto_now=True,
     )
 
+    notification_status = models.CharField(
+        max_length=20,
+        choices=NotificationStatus.choices,
+        default=NotificationStatus.NOT_REQUESTED,
+        editable=False,
+    )
+
+    notification_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+    )
+
     class Meta:
         verbose_name = "inquiry"
         verbose_name_plural = "inquiries"
@@ -136,3 +200,18 @@ class Inquiry(models.Model):
 
         if errors:
             raise ValidationError(errors)
+
+
+class InquiryRateLimitBucket(models.Model):
+
+    key = models.CharField(
+        max_length=64,
+        primary_key=True,
+        editable=False,
+    )
+
+    attempts = models.PositiveIntegerField(default=0)
+
+    expires_at = models.DateTimeField(
+        db_index=True,
+    )

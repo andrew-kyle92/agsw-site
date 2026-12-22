@@ -1,10 +1,14 @@
 from django.db import transaction
 
 from apps.inquiries.models import Inquiry
+from apps.inquiries.services.notifications import (
+    get_notification_recipient,
+    send_inquiry_notification,
+)
 
 
 @transaction.atomic
-def create_inquiry(*, form, source_page):
+def create_inquiry(*, form, source_page, site=None):
     """
     Create an inquiry from a validated public form.
     """
@@ -31,7 +35,32 @@ def create_inquiry(*, form, source_page):
     else:
         inquiry.insurance_product_title = ""
 
+    recipient = get_notification_recipient(site)
+
+    if recipient:
+        inquiry.notification_status = (
+            Inquiry.NotificationStatus.PENDING
+        )
+    else:
+        inquiry.notification_status = (
+            Inquiry.NotificationStatus.NOT_REQUESTED
+        )
+
     inquiry.full_clean()
     inquiry.save()
+
+    if recipient:
+        inquiry_id = inquiry.pk
+
+        def notify():
+            send_inquiry_notification(
+                inquiry_id=inquiry_id,
+                recipient=recipient,
+            )
+
+        transaction.on_commit(
+            notify,
+            robust=True,
+        )
 
     return inquiry

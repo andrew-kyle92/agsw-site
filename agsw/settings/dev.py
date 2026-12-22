@@ -18,6 +18,8 @@ MAILERS = {
     },
 }
 
+DEFAULT_FROM_EMAIL = "website@example.com"
+
 try:
     from .local import *
 except ImportError:

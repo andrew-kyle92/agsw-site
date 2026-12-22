@@ -2,6 +2,7 @@ from django.core.exceptions import ValidationError
 from django.http import (
     Http404,
     HttpResponseNotAllowed,
+    HttpResponse,
 )
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
@@ -11,7 +12,10 @@ from django.views.decorators.debug import (
     sensitive_post_parameters,
 )
 
+from wagtail.models import Site
+
 from apps.inquiries.services.submissions import create_inquiry
+from apps.inquiries.services.rate_limits import consume_submission_attempt
 
 
 @never_cache
@@ -47,30 +51,63 @@ def serve_inquiry_page(
     inquiry_submitted = False
 
     if request.method == "POST":
+        retry_after = consume_submission_attempt(request)
+
+        if retry_after is not None:
+            return HttpResponse(
+                "Too many submission attempts. "
+                "Please wait before trying again.",
+                status=429,
+                content_type="text/plain",
+                headers={
+                    "Retry-After": str(retry_after),
+                },
+            )
+
         form = form_class(
             data=request.POST,
             **form_kwargs,
         )
 
-        if form.is_valid():
-            page_url = page.get_url(request=request)
+        honeypot_filled = any(
+            request.POST.getlist("company_website")
+        )
+
+        if honeypot_filled:
+            form.add_error(
+                None,
+                "We couldn't accept your submission. "
+                "Please try again or contact our office directly.",
+            )
+        elif form.is_valid():
+            page_url = page.get_url(
+                request=request,
+            )
 
             if not page_url:
                 raise Http404
 
             try:
-                create_inquiry(form=form, source_page=page)
+                create_inquiry(
+                    form=form,
+                    source_page=page,
+                    site=Site.find_for_request(request),
+                )
+
             except ValidationError:
                 form.add_error(
                     None,
                     "We couldn't accept your request. "
                     "Please review your information and try again.",
                 )
+
             else:
                 request.session[session_key] = True
+
                 return redirect(
                     f"{page_url}#inquiry-form"
                 )
+
     else:
         form = form_class(**form_kwargs)
 

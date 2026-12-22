@@ -20,6 +20,8 @@ class HomePage(Page):
 
     subpage_types = [
         "home.QuoteRequestPage",
+        "home.AboutPage",
+        "home.ContactPage",
     ]
 
     # Hero
@@ -499,7 +501,7 @@ class QuoteRequestPage(Page):
         ),
     )
 
-    contact_panels = Page.content_panels + [
+    content_panels = Page.content_panels + [
         FieldPanel("introduction"),
         FieldPanel("form_heading"),
         FieldPanel("success_message"),

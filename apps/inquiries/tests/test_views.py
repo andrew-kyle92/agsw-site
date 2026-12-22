@@ -1,4 +1,5 @@
-from django.test import Client, TestCase
+from unittest.mock import patch
+from django.test import Client, TestCase, override_settings
 
 from wagtail.models import Site
 
@@ -222,4 +223,63 @@ class InquiryPageTests(TestCase):
         self.assertIn(
             "no-store",
             response["Cache-Control"],
+        )
+
+    def test_honeypot_prevents_submission(self):
+        response = self.client.post(
+            self.contact_page.url,
+            data=self.get_contact_data(
+                company_website="https://example.com",
+            ),
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertTrue(
+            response.context["inquiry_form"].non_field_errors(),
+        )
+
+        self.assertFalse(
+            Inquiry.objects.exists(),
+        )
+
+
+    @override_settings(
+        INQUIRY_RATE_LIMIT=2,
+        INQUIRY_RATE_WINDOW_SECONDS=600,
+    )
+    @patch(
+        "apps.inquiries.services.rate_limits.time.time",
+        return_value=1200,
+    )
+    def test_excessive_submissions_are_blocked(self, mock_time):
+        for _ in range(2):
+            response = self.client.post(
+                self.contact_page.url,
+                data=self.get_contact_data(),
+            )
+
+            self.assertEqual(
+                response.status_code,
+                302,
+            )
+
+        response = self.client.post(
+            self.contact_page.url,
+            data=self.get_contact_data(),
+        )
+
+        self.assertEqual(
+            response.status_code,
+            429,
+        )
+
+        self.assertIn(
+            "Retry-After",
+            response.headers,
+        )
+
+        self.assertEqual(
+            Inquiry.objects.count(),
+            2,
         )
