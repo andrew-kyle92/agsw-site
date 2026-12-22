@@ -1,0 +1,123 @@
+.inquiry-panel {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+
+  &__heading {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 800;
+    color: var(--color-heading);
+  }
+
+  &__success {
+    padding-block: 1.5rem;
+    text-align: center;
+
+    h2 {
+      margin-bottom: 1rem;
+      color: var(--color-heading);
+    }
+
+    p {
+      margin-bottom: 0;
+      color: var(--text-secondary);
+    }
+  }
+
+  &__success-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background-color: var(--surface-subtle);
+    color: var(--icon-color);
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &__instructions {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  &__required {
+    color: var(--danger-color);
+  }
+
+  &__field {
+    .form-label {
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-control,
+    .form-select {
+      min-height: 3rem;
+      background-color: var(--surface-input);
+
+      &[aria-invalid="true"] {
+        border-color: var(--danger-color);
+      }
+    }
+
+    textarea {
+      min-height: 8rem;
+      resize: vertical;
+    }
+
+    .form-text {
+      color: var(--text-muted);
+    }
+  }
+
+  &__errors {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--danger-color);
+  }
+
+  &__error-summary {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--danger-color);
+    border-radius: var(--radius-md);
+    background-color: var(--danger-surface);
+    color: var(--danger-color);
+
+    ul {
+      margin-bottom: 0;
+      padding-left: 1.25rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  &__submit {
+    align-self: flex-start;
+    min-width: 12rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .inquiry-form__submit {
+    width: 100%;
+  }
+}

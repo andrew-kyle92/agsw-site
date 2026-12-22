@@ -104,7 +104,7 @@ class QuoteRequestForm(BaseInquiryForm):
             "message",
         )
 
-    def __init__(self, *args, site=None, **kwargs):
+    def __init__(self, *args, site=None, selected_product_id=None, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.fields["insurance_product"].queryset = (
@@ -113,3 +113,20 @@ class QuoteRequestForm(BaseInquiryForm):
 
         self.fields["message"].required =False
         self.fields["message"].label = "Additional Information"
+
+        if not self.is_bound and selected_product_id:
+            self.preselect_product(selected_product_id)
+
+    def preselect_product(self, product_id):
+        try:
+            product_id = int(product_id)
+        except (TypeError, ValueError):
+            return
+
+        if not 0 < product_id <= 2**63 - 1:
+            return
+
+        queryset = self.fields["insurance_product"].queryset
+
+        if queryset.filter(pk=product_id).exists():
+            self.initial["insurance_product"] = product_id

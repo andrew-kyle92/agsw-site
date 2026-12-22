@@ -1,0 +1,21 @@
+<section id="inquiry-form" class="inquiry-panel" aria-labelledby="inquiry-heading">
+    {% if inquiry_submitted %}
+        <div class="inquiry-panel__success">
+            <span class="inquiry-panel__success-icon" aria-hidden="true">
+                <i data-lucide="check"></i>
+            </span>
+
+            <h2 id="inquiry-heading">
+                Request received
+            </h2>
+
+            <p>{{ page.success_message }}</p>
+        </div>
+    {% else %}
+        <h2 id="inquiry-heading" class="inquiry-panel__heading">
+            {{ page.form_heading }}
+        </h2>
+
+        {% include "components/forms/inquiry_form.html" with form=inquiry_form %}
+    {% endif %}
+</section>

@@ -19,7 +19,7 @@
     <section class="contact site-section">
         <div class="container">
             <div class="row align-items-start g-5">
-                <div class="{% if page.body %}col-lg-5{% else %}col-lg-8{% endif %}">
+                <div class="col-lg-5">
                     <div class="contact__panel">
                         <h2 class="contact__heading">
                             {{ page.contact_heading|default:"Contact information" }}
@@ -27,19 +27,17 @@
 
                         {% include "components/contact_details.html" %}
                     </div>
-                </div>
 
-                {% if page.body %}
-                    <div class="col-lg-7">
-                        <div class="contact__content rich-text">
+                    {% if page.body %}
+                        <div class="contact__content rich-text mt-4">
                             {{ page.body|richtext }}
                         </div>
-                    </div>
-                {% endif %}
+                    {% endif %}
+                </div>
 
-                {% comment %}
-                    Inquiry form integration — Phase 7
-                {% endcomment %}
+                <div class="col-lg-7">
+                    {% include "components/inquiry_panel.html" with submit_label="Send inquiry" %}
+                </div>
             </div>
         </div>
     </section>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block body_class %}quote-request-page{% endblock %}
+
+{% block content %}
+    <section class="page-hero">
+        <div class="container">
+            <h1>{{ page.title }}</h1>
+
+            {% if page.introduction %}
+                <p class="page-hero__intro">
+                    {{ page.introduction }}
+                </p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="site-section">
+        <div class="container">
+            <div class="row align-items-start g-5">
+                <div class="col-lg-7">
+                    {% include "components/inquiry_panel.html" with submit_label="Request a quote" %}
+                </div>
+
+                <div class="col-lg-5">
+                    <aside class="contact__panel">
+                        <h2 class="contact__heading">
+                            Prefer to speak with us?
+                        </h2>
+
+                        {% include "components/contact_details.html" %}
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,50 @@
+<form method="post" action="#inquiry-form" class="inquiry-form">
+    {% csrf_token %}
+
+    <p class="inquiry-form__instructions">
+        Fields marked with an asterisk (*) are required.
+    </p>
+
+    {% if form.errors %}
+        <div class="inquiry-form__error-summary" role="alert">
+            <p>
+                <strong>
+                    Please review the following instructions.
+                </strong>
+            </p>
+
+            {{ form.non_field_errors }}
+
+            <ul>
+                {% for field in form.visible_fields %}
+                    {% if field.errors %}
+                        <li>
+                            <a href="#{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% for field in form.visible_fields %}
+        {% include "components/forms/field.html" with field=field %}
+    {% endfor %}
+
+    {% for field in form.hidden_fields %}
+        {{ field }}
+        {{ field.errors }}
+    {% endfor %}
+
+    {% if request.is_preview %}
+        <p class="form-text">
+            Form submissions are disabled in preview mode.
+        </p>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary inquiry-form__submit">
+        {{ submit_label }}
+    </button>
+</form>

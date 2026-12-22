@@ -1,6 +1,7 @@
 import uuid
 
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxLengthValidator
 from django.db import models
 
 
@@ -47,8 +48,9 @@ class Inquiry(models.Model):
     )
 
     message = models.TextField(
-        max_length=3000,
+        max_length=300,
         blank=True,
+        validators=[MaxLengthValidator(300)],
     )
 
     # Insurance information

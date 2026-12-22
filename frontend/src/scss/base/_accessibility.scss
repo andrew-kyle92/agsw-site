@@ -31,8 +31,8 @@
 
 // Keep Bootstrap form controls distinguishable from their surroundings.
 .site-layout {
-  .form-control:not(.is-invalid):not(.is-valid),
-  .form-select:not(.is-invalid):not(.is-valid) {
+  .form-control:not(.is-invalid):not(.is-valid):not([aria-invalid="true"]),
+  .form-select:not(.is-invalid):not(.is-valid):not([aria-invalid="true"]) {
     border-color: var(--border-control);
   }
 

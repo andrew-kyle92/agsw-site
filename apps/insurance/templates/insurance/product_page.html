@@ -24,7 +24,7 @@
 
                     {% if quote_page and quote_page.live %}
                         <div class="page-hero__actions">
-                            <a href="{% pageurl quote_page %}"
+                            <a href="{% pageurl quote_page %}?product={{ page.pk }}"
                                class="btn btn-primary">
                                 Start a quote
                             </a>

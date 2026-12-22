@@ -18,6 +18,10 @@ class HomePage(Page):
 
     max_count = 1
 
+    subpage_types = [
+        "home.QuoteRequestPage",
+    ]
+
     # Hero
     hero_eyebrow = models.CharField(
         max_length=100,
@@ -434,6 +438,19 @@ class ContactPage(Page):
         features = ["h2", "h3", "bold", "italic", "ol", "ul", "link"],
     )
 
+    form_heading = models.CharField(
+        max_length=120,
+        default="Send us a message",
+    )
+
+    success_message = models.TextField(
+        max_length=500,
+        default=(
+            "Thank you for contacting Asset Guard Southwest. "
+            "A member of our team will be in touch."
+        )
+    )
+
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
         MultiFieldPanel(
@@ -443,7 +460,65 @@ class ContactPage(Page):
             ],
             heading="Contact information"
         ),
+        FieldPanel("form_heading"),
+        FieldPanel("success_message"),
     ]
 
     class Meta:
         verbose_name = "Contact page"
+
+    def serve(self, request, *args, **kwargs):
+        from apps.inquiries.forms import ContactInquiryForm
+        from apps.inquiries.views import serve_inquiry_page
+
+        return serve_inquiry_page(request, self, ContactInquiryForm)
+
+
+class QuoteRequestPage(Page):
+    template = "website/quote_request_page.html"
+
+    parent_page_types = ["home.HomePage",]
+
+    subpage_types = []
+
+    max_count = 1
+
+    introduction = models.TextField(blank=True)
+
+    form_heading = models.CharField(
+        max_length=120,
+        default="Tell us how we can help",
+    )
+
+    success_message = models.TextField(
+        max_length=500,
+        default=(
+            "Thank you for requesting a quote. "
+            "Our team will contact you to discuss "
+            "your insurance needs."
+        ),
+    )
+
+    contact_panels = Page.content_panels + [
+        FieldPanel("introduction"),
+        FieldPanel("form_heading"),
+        FieldPanel("success_message"),
+    ]
+
+    def serve(self, request, *args, **kwargs):
+        from wagtail.models import Site
+
+        from apps.inquiries.forms import QuoteRequestForm
+        from apps.inquiries.views import serve_inquiry_page
+
+        site = Site.find_for_request(request)
+
+        return serve_inquiry_page(
+            request,
+            self,
+            QuoteRequestForm,
+            form_kwargs={
+                "site": site,
+                "selected_product_id": request.GET.get("product"),
+            },
+        )
