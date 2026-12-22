@@ -1,43 +1,42 @@
 {% extends "base.html" %}
-
 {% load wagtailcore_tags wagtailimages_tags %}
 
-{% block content %}
+{% block body_class %}about-page{% endblock %}
 
+{% block content %}
     <section class="page-hero about-hero">
         <div class="container">
             <div class="row align-items-center g-5">
-
                 <div class="{% if page.image %}col-lg-6{% else %}col-12{% endif %}">
-
                     <h1>{{ page.title }}</h1>
 
                     {% if page.introduction %}
-                        <p>{{ page.introduction }}</p>
+                        <p class="page-hero__intro">
+                            {{ page.introduction }}
+                        </p>
                     {% endif %}
-
                 </div>
 
                 {% if page.image %}
                     <div class="col-lg-6">
-                        {% image page.image fill-1200x900 class="about-hero__image img-fluid" %}
+                        {% image page.image fill-1200x900 class="page-hero__image about-hero__image img-fluid" %}
                     </div>
                 {% endif %}
-
             </div>
         </div>
     </section>
 
     {% if page.body %}
-        <section class="about-content">
+        <section class="about-content page-content">
             <div class="container">
-                <div class="rich-text">
-                    {{ page.body|richtext }}
+                <div class="page-content__inner">
+                    <div class="rich-text">
+                        {{ page.body|richtext }}
+                    </div>
                 </div>
             </div>
         </section>
     {% endif %}
 
     {% include "website/sections/team.html" %}
-
 {% endblock %}

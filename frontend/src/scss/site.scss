@@ -1,17 +1,29 @@
-// Typography
+// Fonts
 @use "base/fonts";
 
-// Framework
+// Third-party styles
 @use "vendors/bootstrap";
 
-// Application foundation
+// Foundation
 @use "base/theme";
 @use "base/global";
 
 // Components
 @use "components/buttons";
 @use "components/forms";
+@use "components/insurance-card";
+@use "components/coverage-item";
+@use "components/team-card";
+@use "components/faq";
 
-// Layouts will be introduced in Phase 6.
+// Layouts
+@use "layouts/shell";
+@use "layouts/header";
+@use "layouts/footer";
+@use "layouts/page";
 
-// Page-specific styles will be introduced in Phase 6.
+// Pages
+@use "pages/home";
+@use "pages/insurance";
+@use "pages/about";
+@use "pages/contact";

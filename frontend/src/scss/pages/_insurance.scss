@@ -1,0 +1,18 @@
+.insurance-listing {
+  background-color: var(--surface-page);
+}
+
+.insurance-hero {
+  &__image {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.insurance-content {
+  background-color: var(--surface-page);
+}
+
+.insurance-details {
+  background-color: var(--surface-subtle);
+  border-top: 1px solid var(--border-color);
+}

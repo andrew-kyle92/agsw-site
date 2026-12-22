@@ -1,33 +1,39 @@
 {% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block body_class %}insurance-index-page{% endblock %}
 
 {% block content %}
-
     <section class="page-hero">
         <div class="container">
-
             <h1>{{ page.title }}</h1>
 
             {% if page.introduction %}
-                <p>{{ page.introduction }}</p>
+                <p class="page-hero__intro">
+                    {{ page.introduction }}
+                </p>
             {% endif %}
-
         </div>
     </section>
 
-    <section class="insurance-listing">
+    <section class="insurance-listing site-section">
         <div class="container">
-
-            <div class="row g-4">
-
-                {% for product in products %}
-                    <div class="col-md-6 col-xl-3">
-                        {% include "components/insurance_card.html" with product=product %}
-                    </div>
-                {% endfor %}
-
-            </div>
-
+            {% if products %}
+                <div class="row g-4">
+                    {% for product in products %}
+                        <div class="col-sm-6 col-lg-4">
+                            {% include "components/insurance_card.html" with product=product heading_level=2 %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>
+                        Please contact our office for more
+                        information about available coverage.
+                    </p>
+                </div>
+            {% endif %}
         </div>
     </section>
-
 {% endblock %}

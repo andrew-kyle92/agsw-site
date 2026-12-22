@@ -1,0 +1,14 @@
+.about-hero {
+  &__image {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.about-content {
+  background-color: var(--surface-page);
+}
+
+.team {
+  background-color: var(--surface-subtle);
+  border-top: 1px solid var(--border-color);
+}

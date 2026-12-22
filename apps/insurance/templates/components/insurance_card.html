@@ -2,13 +2,20 @@
 
 <article class="insurance-card h-100">
 
-    <span class="insurance-card__icon insurance-card__icon--{{ product.icon }}"
+    <span class="insurance-card__icon"
           aria-hidden="true">
+        <i data-lucide="{{ product.icon_name }}"></i>
     </span>
 
-    <h3 class="insurance-card__heading">
-        {{ product.title }}
-    </h3>
+    {% if heading_level == 2 %}
+        <h2 class="insurance-card__heading">
+            {{ product.title }}
+        </h2>
+    {% else %}
+        <h3 class="insurance-card__heading">
+            {{ product.title }}
+        </h3>
+    {% endif %}
 
     <p class="insurance-card__description">
         {{ product.summary }}

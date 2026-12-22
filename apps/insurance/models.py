@@ -28,7 +28,7 @@ class InsuranceIndexPage(Page):
 
     def get_products(self):
         return (
-            InsuranceIndexPage.objects
+            InsuranceProductPage.objects
             .child_of(self)
             .live()
             .public()
@@ -52,6 +52,18 @@ class InsuranceProductPage(Page):
         RENTERS = "renters", "Renters"
         BUSINESS = "business", "Business"
 
+    @property
+    def icon_name(self):
+        icon_mapping = {
+            self.CoverageIcon.SHIELD: "shield-check",
+            self.CoverageIcon.HOME: "house",
+            self.CoverageIcon.AUTO: "car",
+            self.CoverageIcon.RENTERS: "key-round",
+            self.CoverageIcon.BUSINESS: "briefcase-business",
+        }
+
+        return icon_mapping.get(self.icon, "shield-check")
+
     template = "insurance/product_page.html"
 
     parent_page_types = ["insurance.InsuranceIndexPage"]
@@ -63,12 +75,12 @@ class InsuranceProductPage(Page):
     icon = models.CharField(
         max_length=30,
         choices=CoverageIcon.choices,
-        default = CoverageIcon.SHIELD
+        default=CoverageIcon.SHIELD,
     )
 
     featured_on_homepage = models.BooleanField(
-        default=False,
-        help_text = (
+        default=True,
+        help_text=(
             "Display this insurance product in the "
             "homepage coverage section."
         ),
@@ -85,7 +97,7 @@ class InsuranceProductPage(Page):
 
     body = RichTextField(
         blank=True,
-        features = ["h2", "h3", "bold", "italic", "ol", "ul", "link"],
+        features=["h2", "h3", "bold", "italic", "ol", "ul", "link"],
     )
 
     coverage_heading = models.CharField(
@@ -118,7 +130,7 @@ class InsuranceProductPage(Page):
                 ),
             ],
             heading="Coverage details",
-        )
+        ),
     ]
 
     search_fields = Page.search_fields + [

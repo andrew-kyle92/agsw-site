@@ -1,0 +1,17 @@
+<article class="coverage-item h-100">
+    <span class="coverage-item__icon" aria-hidden="true">
+        <i data-lucide="shield-check"></i>
+    </span>
+
+    <div class="coverage-item__content">
+        <h3 class="coverage-item__heading">
+            {{ item.heading }}
+        </h3>
+
+        {% if item.description %}
+            <p class="coverage-item__description">
+                {{ item.description }}
+            </p>
+        {% endif %}
+    </div>
+</article>

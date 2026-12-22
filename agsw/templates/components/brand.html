@@ -3,13 +3,23 @@
 {% wagtail_site as current_site %}
 
 {% with business=settings.core.BusinessSettings %}
-    <a class="site-brand" href="{% pageurl current_site.root_page %}">
-        {% if business.logo %}
+
+    <a class="site-brand"
+       href="{% pageurl current_site.root_page %}"
+       aria-label="{{ business.business_name }} home">
+
+        {% if business.logo and not text_only %}
+
             {% image business.logo max-400x120 class="site-brand__logo" %}
+
         {% else %}
+
             <span class="site-brand__name">
                 {{ business.business_name }}
             </span>
+
         {% endif %}
+
     </a>
+
 {% endwith %}

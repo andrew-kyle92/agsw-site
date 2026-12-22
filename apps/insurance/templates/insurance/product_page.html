@@ -1,83 +1,75 @@
 {% extends "base.html" %}
-
 {% load wagtailcore_tags wagtailimages_tags %}
 
+{% block body_class %}insurance-product-page{% endblock %}
+
 {% block content %}
-
-    <section class="insurance-hero page-hero">
+    <section class="page-hero insurance-hero">
         <div class="container">
-
             <a href="{% pageurl insurance_index %}"
-               class="insurance-hero__back">
+               class="page-back-link">
+                <span aria-hidden="true">&larr;</span>
                 All insurance products
             </a>
 
             <div class="row align-items-center g-5">
-
                 <div class="{% if page.image %}col-lg-6{% else %}col-12{% endif %}">
-
                     <h1>{{ page.title }}</h1>
 
-                    <p>{{ page.summary }}</p>
-
-                    {% if quote_page and quote_page.live %}
-                        <a href="{% pageurl quote_page %}"
-                           class="btn btn-primary">
-                            Start a quote
-                        </a>
+                    {% if page.summary %}
+                        <p class="page-hero__intro">
+                            {{ page.summary }}
+                        </p>
                     {% endif %}
 
+                    {% if quote_page and quote_page.live %}
+                        <div class="page-hero__actions">
+                            <a href="{% pageurl quote_page %}"
+                               class="btn btn-primary">
+                                Start a quote
+                            </a>
+                        </div>
+                    {% endif %}
                 </div>
 
                 {% if page.image %}
                     <div class="col-lg-6">
-                        {% image page.image fill-1200x900 class="img-fluid insurance-hero__image" %}
+                        {% image page.image fill-1200x900 class="page-hero__image insurance-hero__image img-fluid" %}
                     </div>
                 {% endif %}
-
             </div>
-
         </div>
     </section>
 
     {% if page.body %}
-        <section class="insurance-content">
+        <section class="insurance-content page-content">
             <div class="container">
-                <div class="rich-text">
-                    {{ page.body|richtext }}
+                <div class="page-content__inner">
+                    <div class="rich-text">
+                        {{ page.body|richtext }}
+                    </div>
                 </div>
             </div>
         </section>
     {% endif %}
 
-    {% with items=page.coverage_items.all %}
-        {% if items %}
-            <section class="insurance-details">
-                <div class="container">
-
-                    <h2>{{ page.coverage_heading }}</h2>
-
-                    <div class="row g-4">
-
-                        {% for item in items %}
-                            <div class="col-md-6">
-                                <article class="coverage-item">
-
-                                    <h3>{{ item.heading }}</h3>
-
-                                    {% if item.description %}
-                                        <p>{{ item.description }}</p>
-                                    {% endif %}
-
-                                </article>
-                            </div>
-                        {% endfor %}
-
-                    </div>
-
+    {% if page.coverage_items.all %}
+        <section class="insurance-details site-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>
+                        {{ page.coverage_heading|default:"Coverage options" }}
+                    </h2>
                 </div>
-            </section>
-        {% endif %}
-    {% endwith %}
 
+                <div class="row g-4">
+                    {% for item in page.coverage_items.all %}
+                        <div class="col-md-6">
+                            {% include "components/coverage_item.html" %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
 {% endblock %}

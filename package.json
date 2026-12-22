@@ -17,7 +17,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "bootstrap": "5.3"
+    "bootstrap": "5.3",
+    "lucide": "^1.94.0"
   },
   "devDependencies": {
     "sass": "1.109.0",

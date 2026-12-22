@@ -1,0 +1,53 @@
+.contact {
+  background-color: var(--surface-page);
+
+  &__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    .contact-details {
+      margin-bottom: 0;
+      font-style: normal;
+
+      p {
+        margin-bottom: 1rem;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+
+      a {
+        font-weight: 600;
+        color: var(--color-link);
+        text-decoration: none;
+
+        &:hover {
+          color: var(--color-link-hover);
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .contact-details__hours {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__heading {
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 800;
+    color: var(--color-heading);
+  }
+
+  &__content {
+    padding-block: 0.5rem;
+  }
+}

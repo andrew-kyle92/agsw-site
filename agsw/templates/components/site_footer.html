@@ -1,44 +1,83 @@
+{% load wagtailcore_tags %}
+
+{% wagtail_site as current_site %}
+
 {% with business=settings.core.BusinessSettings %}
+
     <footer class="site-footer">
-        <div class="row g-4">
-            <div class="col-lg-6">
-                {% include "components/brand.html" %}
 
-                {% if business.footer_description %}
-                    <p class="site-footer__description">
-                        {{ business.footer_description }}
-                    </p>
-                {% endif %}
+        <div class="container">
+
+            <div class="row g-5">
+
+                <div class="col-lg-5">
+
+                    {% include "components/brand.html" with text_only=True %}
+
+                    {% if business.footer_description %}
+
+                        <p class="site-footer__description">
+                            {{ business.footer_description }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <h2 class="site-footer__heading">
+                        Explore
+                    </h2>
+
+                    {% if current_site %}
+
+                        <ul class="site-footer__links">
+
+                            {% for item in current_site.root_page.get_children.live.public.in_menu %}
+
+                                <li>
+
+                                    <a href="{% pageurl item %}">
+                                        {{ item.title }}
+                                    </a>
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+
+                    <h2 class="site-footer__heading">
+                        Contact us
+                    </h2>
+
+                    {% include "components/contact_details.html" %}
+
+                </div>
+
             </div>
-            <div class="col-lg-6">
-                <h2 class="h5">Contact us</h2>
+
+            <div class="site-footer__bottom">
+
+                <small>
+
+                    &copy; {% now "Y" %}
+                    {{ business.business_name }}.
+                    All rights reserved.
+
+                </small>
+
             </div>
 
-            <address>
-                {% if business.address %}
-                    {{ business.address|linebreaksbr }}
-                {% endif %}
-
-                {% if business.phone %}
-                    {{ business.phone }}
-                {% endif %}
-
-                {% if business.email %}
-                    {{ business.email }}
-                {% endif %}
-            </address>
-
-            {% if business.office_hours %}
-                {{ business.office_hours|linebreaksbr }}
-            {% endif %}
         </div>
 
-        <div class="site-footer__bottom">
-            <small>
-                &copy; {% now "Y" %}
-                {{ business.business_name }}
-                All rights reserved.
-            </small>
-        </div>
     </footer>
+
 {% endwith %}

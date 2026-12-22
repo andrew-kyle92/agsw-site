@@ -1,32 +1,25 @@
-{% load wagtailimages_tags %}
+{% load wagtailcore_tags %}
 
-{% with members=page.team_members.all %}
-    {% if members %}
-        <section class="team">
-            <div class="container">
+{% if page.team_members.all %}
+    <section class="team site-section">
+        <div class="container">
+            <div class="section-heading text-center">
+                <h2>{{ page.team_heading|default:"Meet our team" }}</h2>
 
-                <div class="section-heading">
-
-                    <h2>{{ page.team_heading }}</h2>
-
-                    {% if page.team_description %}
-                        <p>{{ page.team_description }}</p>
-                    {% endif %}
-
-                </div>
-
-                <div class="row g-4">
-
-                    {% for member in members %}
-                        <div class="col-md-6 col-lg-4">
-
-                            {% include "components/team_card.html" with member=member %}
-
-                        </div>
-                    {% endfor %}
-
-                </div>
+                {% if page.team_description %}
+                    <p class="mx-auto">
+                        {{ page.team_description }}
+                    </p>
+                {% endif %}
             </div>
-        </section>
-    {% endif %}
-{% endwith %}
+
+            <div class="row justify-content-center g-4">
+                {% for member in page.team_members.all %}
+                    <div class="col-sm-6 col-lg-4">
+                        {% include "components/team_card.html" with member=member %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}

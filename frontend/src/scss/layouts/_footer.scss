@@ -1,0 +1,78 @@
+.site-footer {
+  padding-top: 3.5rem;
+
+  background-color: var(--surface-strong);
+  color: var(--text-on-strong);
+
+  .site-brand {
+    color: var(--text-on-strong);
+  }
+
+  a {
+    color: var(--text-on-strong);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-primary-light);
+    }
+  }
+
+  &__heading {
+    margin-bottom: 1.25rem;
+
+    color: var(--text-on-strong);
+
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  &__description {
+    max-width: 24rem;
+    margin-top: 1.25rem;
+
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+
+  &__links {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+
+    li + li {
+      margin-top: 0.625rem;
+    }
+  }
+
+  .contact-details {
+    margin-bottom: 1rem;
+
+    > div + div {
+      margin-top: 0.5rem;
+    }
+
+    &__hours {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__bottom {
+    padding-block: 1.5rem;
+
+    margin-top: 2.5rem;
+
+    border-top: 1px solid color-mix(
+            in srgb,
+            var(--text-on-strong) 20%,
+            transparent
+    );
+
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+}

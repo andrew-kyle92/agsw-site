@@ -1,28 +1,42 @@
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags navigation_tags %}
 
 {% wagtail_site as current_site %}
 
 <header class="site-header">
-    <div class="container">
 
-        <div class="site-header__inner">
+    <nav class="navbar navbar-expand-lg"
+         aria-label="Main navigation">
+
+        <div class="container">
 
             {% include "components/brand.html" %}
 
-            {% if current_site %}
-                {% with root_page=current_site.root_page %}
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#site-navigation"
+                    aria-controls="site-navigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
 
-                    <nav class="site-nav"
-                         aria-label="Main navigation">
+                <span class="navbar-toggler-icon"></span>
 
-                        <ul class="site-nav__list">
+            </button>
 
-                            {% for item in root_page.get_children.live.public.in_menu %}
+            <div class="collapse navbar-collapse"
+                 id="site-navigation">
 
-                                <li class="site-nav__item">
+                {% if current_site %}
+                    {% with home=current_site.root_page.specific %}
+
+                        <ul class="navbar-nav site-nav__list ms-lg-auto">
+
+                            {% for item in home.get_children.live.public.in_menu %}
+
+                                <li class="nav-item">
 
                                     <a href="{% pageurl item %}"
-                                       class="site-nav__link{% if page.pk == item.pk %} active{% endif %}"
+                                       class="nav-link{% if page|in_section:item %} active{% endif %}"
                                             {% if page.pk == item.pk %}
                                        aria-current="page"
                                             {% endif %}>
@@ -37,30 +51,30 @@
 
                         </ul>
 
-                    </nav>
+                        <div class="site-header__actions">
 
-                {% endwith %}
-            {% endif %}
+                            {% include "components/theme_selector.html" %}
+
+                            {% if home.quote_page and home.quote_page.live %}
+
+                                <a href="{% pageurl home.quote_page %}"
+                                   class="btn btn-primary site-header__cta">
+
+                                    {{ home.hero_cta_label }}
+
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endwith %}
+                {% endif %}
+
+            </div>
 
         </div>
 
-        <div class="theme-selector">
+    </nav>
 
-            <label for="site-theme" class="visually-hidden">
-                Color theme
-            </label>
-
-            <select id="site-theme"
-                    class="form-select form-select-sm"
-                    data-theme-selector>
-
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-
-            </select>
-
-        </div>
-
-    </div>
 </header>

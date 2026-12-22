@@ -1,0 +1,403 @@
+// --------------------------------------------------
+// Hero
+// --------------------------------------------------
+
+.hero {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+
+  background-color: var(--surface-page);
+
+  &__content {
+    max-width: 42rem;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+
+    color: var(--color-link);
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &::before {
+      width: 1.75rem;
+      height: 1px;
+
+      background-color: currentColor;
+
+      content: "";
+    }
+  }
+
+  &__heading {
+    margin-bottom: 1.5rem;
+
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+
+    text-wrap: balance;
+
+    em {
+      color: var(--color-link);
+      font-weight: 500;
+    }
+  }
+
+  &__description {
+    max-width: 34rem;
+    margin-bottom: 2rem;
+
+    color: var(--text-secondary);
+
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.8;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    .btn {
+      padding: 0.875rem 1.5rem;
+    }
+  }
+
+  &__media {
+    overflow: hidden;
+
+    background-color: var(--surface-subtle);
+
+    border-radius: clamp(3rem, 7vw, 7rem) var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 6 / 5;
+
+    object-fit: cover;
+  }
+}
+
+// --------------------------------------------------
+// Insurance coverage
+// --------------------------------------------------
+
+.coverage {
+  padding-block: var(--section-space);
+
+  background-color: var(--surface-subtle);
+
+  .section-heading {
+    h2 {
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  &__actions {
+    margin-top: 2rem;
+
+    .btn {
+      padding-inline: 1.5rem;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .coverage {
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+
+      align-items: end;
+      gap: 2rem;
+
+      h2 {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------
+// About the brokerage
+// --------------------------------------------------
+
+.about {
+  padding-block: var(--section-space);
+
+  h2 {
+    margin-bottom: 1.5rem;
+
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    letter-spacing: -0.035em;
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 10 / 9;
+
+    object-fit: cover;
+
+    border-radius: var(--radius-lg) var(--radius-lg) clamp(3rem, 7vw, 7rem) var(--radius-lg);
+  }
+
+  &__description {
+    color: var(--text-secondary);
+
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  &__benefits {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5rem;
+
+    padding: 0;
+    margin: 2rem 0 0;
+
+    list-style: none;
+  }
+
+  &__benefit {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    h3 {
+      margin-bottom: 0.375rem;
+
+      font-size: 1.0625rem;
+    }
+
+    p {
+      margin-bottom: 0;
+
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 2rem;
+    height: 2rem;
+
+    background-color: var(--surface-subtle);
+    color: var(--icon-color);
+
+    border-radius: 50%;
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+}
+
+// --------------------------------------------------
+// Getting started
+// --------------------------------------------------
+
+.process {
+  padding-block: var(--section-space);
+
+  background-color: var(--surface-subtle);
+
+  &__steps {
+    margin-bottom: 0;
+  }
+
+  &__step {
+    text-align: center;
+
+    h3 {
+      margin-bottom: 0.75rem;
+
+      font-size: 1.25rem;
+    }
+
+    p {
+      max-width: 20rem;
+
+      margin-inline: auto;
+      margin-bottom: 0;
+
+      color: var(--text-secondary);
+
+      font-size: 0.9375rem;
+      line-height: 1.75;
+    }
+  }
+
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3.5rem;
+    height: 3.5rem;
+
+    margin-bottom: 1.5rem;
+
+    background-color: var(--surface-raised);
+    color: var(--color-link);
+
+    border: 1px solid var(--border-color-strong);
+    border-radius: 50%;
+
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+}
+
+// --------------------------------------------------
+// Frequently asked questions
+// --------------------------------------------------
+
+.faq {
+  padding-block: var(--section-space);
+
+  h2 {
+    margin-bottom: 1.25rem;
+
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -0.035em;
+  }
+
+  .container > .row > div:first-child > p {
+    color: var(--text-secondary);
+  }
+}
+
+// --------------------------------------------------
+// Quote call to action
+// --------------------------------------------------
+
+.quote-cta {
+  padding-block: var(--section-space);
+
+  background-color: var(--surface-strong);
+  color: var(--text-on-strong);
+
+  border-bottom: 1px solid color-mix(
+          in srgb,
+          var(--text-on-strong) 14%,
+          transparent
+  );
+
+  h2 {
+    max-width: 48rem;
+
+    margin-inline: auto;
+    margin-bottom: 1.25rem;
+
+    color: var(--text-on-strong);
+
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    letter-spacing: -0.04em;
+
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 40rem;
+
+    margin-inline: auto;
+    margin-bottom: 2rem;
+
+    color: var(--text-on-strong);
+    opacity: 0.85;
+
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .btn {
+    padding: 0.875rem 1.75rem;
+  }
+}
+
+// --------------------------------------------------
+// Responsive adjustments
+// --------------------------------------------------
+
+@media (max-width: 991.98px) {
+  .hero {
+    &__content {
+      max-width: 100%;
+    }
+
+    &__heading {
+      font-size: clamp(2.75rem, 8vw, 4.5rem);
+    }
+  }
+
+  .about {
+    &__image {
+      max-height: 32rem;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .process {
+    &__steps {
+      row-gap: 2.5rem !important;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__media {
+      border-top-left-radius: 3rem;
+    }
+  }
+
+  .about {
+    &__image {
+      border-bottom-right-radius: 3rem;
+    }
+  }
+
+  .faq {
+    &__question {
+      font-size: 1rem;
+    }
+  }
+}

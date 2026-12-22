@@ -1,17 +1,13 @@
 {% load wagtailimages_tags %}
 
 <article class="team-card h-100">
-
     {% if member.image %}
         <div class="team-card__media">
-
             {% image member.image fill-600x700 class="team-card__image img-fluid" loading="lazy" %}
-
         </div>
     {% endif %}
 
     <div class="team-card__content">
-
         <h3 class="team-card__name">
             {{ member.name }}
         </h3>
@@ -27,7 +23,5 @@
                 {{ member.biography }}
             </p>
         {% endif %}
-
     </div>
-
 </article>
