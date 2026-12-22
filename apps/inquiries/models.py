@@ -102,20 +102,34 @@ class Inquiry(models.Model):
     def __str__(self):
         return f"{self.get_kind_display()} - {self.reference}"
 
-    def clean(self):
-        super().clean()
-
+    def clean_fields(self, exclude=None):
+        exclude = set(exclude or ())
         errors = {}
 
-        if not (self.full_name or "").strip():
-            errors["full_name"] = "Please provide your name."
+        try:
+            super().clean_fields(exclude=exclude)
+        except ValidationError as exc:
+            errors.update(exc.error_dict)
 
         if (
-                self.kind == self.Kind.GENERAL
+                "full_name" not in exclude
+                and "full_name" not in errors
+                and not (self.full_name or "").strip()
+        ):
+            errors["full_name"] = ValidationError(
+                "Please provide your name.",
+                code="required",
+            )
+
+        if (
+                "message" not in exclude
+                and "message" not in errors
+                and self.kind == self.Kind.GENERAL
                 and not (self.message or "").strip()
         ):
-            errors["message"] = (
-                "Please provide some information about your inquiry."
+            errors["message"] = ValidationError(
+                "Please provide some information about your inquiry.",
+                code="required",
             )
 
         if errors:
