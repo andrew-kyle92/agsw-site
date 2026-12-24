@@ -8,6 +8,7 @@ from django.db.models import F
 from django.utils.crypto import salted_hmac
 
 from apps.inquiries.models import InquiryRateLimitBucket
+from apps.core.client_ip import get_client_ip
 
 
 def get_client_address(request):
@@ -19,7 +20,7 @@ def get_client_address(request):
     try:
         address = ip_address(raw_address)
     except ValueError:
-        return "unknows"
+        return "unknown"
 
     return str(address)
 
@@ -45,7 +46,7 @@ def consume_submission_attempt(request, *, now=None):
 
     window_end = window_start + window_seconds
 
-    address = get_client_address(request)
+    address = get_client_ip(request)
 
     key = salted_hmac(
         "inquiries.rate-limit",

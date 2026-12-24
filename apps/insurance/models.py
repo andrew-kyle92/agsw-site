@@ -15,7 +15,7 @@ from wagtail.search import index
 class InsuranceIndexPage(Page):
     template = "insurance/index_page.html"
 
-    parent_page_type = ["home.HomePage"]
+    parent_page_types = ["home.HomePage"]
     subpage_types = ["insurance.InsuranceProductPage"]
 
     max_count = 1

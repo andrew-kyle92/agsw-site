@@ -22,6 +22,7 @@ class HomePage(Page):
         "home.QuoteRequestPage",
         "home.AboutPage",
         "home.ContactPage",
+        "insurance.InsuranceIndexPage",
     ]
 
     # Hero

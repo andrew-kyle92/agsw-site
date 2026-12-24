@@ -15,6 +15,7 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 from pathlib import Path
 
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 BASE_DIR = PROJECT_DIR.parent
 
@@ -218,3 +219,6 @@ SITE_INDEXING_ENABLED = os.environ.get(
     "SITE_INDEXING_ENABLED",
     "false",
 ).lower() in {"true", "1", "yes"}
+
+
+TRUSTED_PROXY_IPS = ()

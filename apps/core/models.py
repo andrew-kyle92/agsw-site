@@ -5,7 +5,6 @@ from wagtail.contrib.settings.models import (
     BaseSiteSetting,
     register_setting,
 )
-from wagtail.images import get_image_model_string
 
 
 @register_setting(icon="site")

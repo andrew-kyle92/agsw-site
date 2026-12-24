@@ -64,7 +64,7 @@ class InsurancePageTests(WagtailPageTestCase):
             instance=cls.draft_product,
         )
 
-        cls.draft_product.save_revision().publish()
+        cls.draft_product.save_revision()
 
     def test_page_hierarchy(self):
         self.assertCanCreateAt(
