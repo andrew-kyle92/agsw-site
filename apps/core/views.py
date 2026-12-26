@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.views.decorators.http import require_safe
+from django.views.decorators.cache import cache_control
 from django.urls import reverse
 
 from wagtail.contrib.sitemaps.views import sitemap
@@ -8,6 +9,7 @@ from wagtail.models import Site
 
 
 @require_safe
+@cache_control(public=True, max_age=300)
 def sitemap_view(request):
     if not settings.SITE_INDEXING_ENABLED:
         raise Http404
@@ -16,6 +18,7 @@ def sitemap_view(request):
 
 
 @require_safe
+@cache_control(public=True, max_age=300)
 def robots_txt(request):
     lines = [
         "User-agent: *",

@@ -19,9 +19,15 @@ def required_env(name):
 # (e.g. after a Wagtail upgrade).
 # See https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles
 # /#manifeststaticfilesstorage
-STORAGES["staticfiles"]["BACKEND"] = (
-    "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
-)
+STORAGES = {
+    **STORAGES,
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage",
+            "ManifestStaticFilesStorage",
+        )
+    }
+}
 
 
 # Environment
